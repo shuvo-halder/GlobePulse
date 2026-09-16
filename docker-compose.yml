@@ -34,6 +34,7 @@ services:
   auth-service:
     build:
       context: ./services/auth-service
+      dockerfile: Dockerfile
     image: globepulse-auth-service:latest
     restart: unless-stopped
     logging: *default-logging
@@ -64,6 +65,7 @@ services:
   news-service:
     build:
       context: ./services/news-service
+      dockerfile: Dockerfile
     image: globepulse-news-service:latest
     restart: unless-stopped
     logging: *default-logging
@@ -93,6 +95,7 @@ services:
   country-service:
     build:
       context: ./services/country-service
+      dockerfile: Dockerfile
     image: globepulse-country-service:latest
     restart: unless-stopped
     logging: *default-logging
@@ -135,6 +138,7 @@ services:
   analytics-service:
     build:
       context: ./services/analytics-service
+      dockerfile: Dockerfile
     image: globepulse-analytics-service:latest
     restart: unless-stopped
     logging: *default-logging
@@ -167,6 +171,7 @@ services:
   ai-service:
     build:
       context: ./services/ai-service
+      dockerfile: Dockerfile
     image: globepulse-ai-service:latest
     restart: unless-stopped
     logging: *default-logging
@@ -228,6 +233,7 @@ services:
   frontend:
     build:
       context: .
+      dockerfile: Dockerfile
     image: globepulse-frontend:latest
     restart: unless-stopped
     logging: *default-logging
