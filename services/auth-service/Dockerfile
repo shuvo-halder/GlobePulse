@@ -7,11 +7,7 @@ WORKDIR /app
 COPY . .
 
 # Build statically compiled binary
-RUN if [ -d "./cmd/api" ]; then \
-        CGO_ENABLED=0 GOOS=linux go build -ldflags="-w -s" -o /app/auth-service ./cmd/api/main.go; \
-    else \
-        CGO_ENABLED=0 GOOS=linux go build -ldflags="-w -s" -o /app/auth-service ./services/auth-service/cmd/api/main.go; \
-    fi
+RUN CGO_ENABLED=0 GOOS=linux go build -ldflags="-w -s" -o /app/auth-service ./cmd/api
 
 # Final minimal production image
 FROM alpine:3.19

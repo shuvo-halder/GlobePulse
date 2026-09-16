@@ -54,6 +54,6 @@ require (
 	gopkg.in/yaml.v3 v3.0.1 // indirect
 )
 
-replace github.com/global-news/shared-types => ./packages/shared-types
+replace github.com/global-news/shared-types => ../../packages/shared-types
 
-replace github.com/global-news/shared-auth => ./packages/shared-auth
+replace github.com/global-news/shared-auth => ../../packages/shared-auth
