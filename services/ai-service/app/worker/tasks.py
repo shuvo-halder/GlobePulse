@@ -1,7 +1,6 @@
 import logging
 from datetime import datetime
 from app.core.celery_app import celery_app
-from app.services.ai_pipeline import get_ai_pipeline
 from app.models.schemas import AnalysisRequest, AnalysisResult
 from app.core.redis import set_cache
 
@@ -11,6 +10,7 @@ logger = logging.getLogger(__name__)
 def analyze_news_task(self, request_dict: dict):
     logger.info(f"Starting analysis for news {request_dict['id']}")
     try:
+        from app.services.ai_pipeline import get_ai_pipeline
         request = AnalysisRequest(**request_dict)
         pipeline = get_ai_pipeline()
         

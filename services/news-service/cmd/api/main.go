@@ -2,69 +2,77 @@ package main
 
 import (
 	"context"
-	"encoding/json"
 	"fmt"
-	"log/slog"
 	"net/http"
 	"os"
 	"os/signal"
 	"syscall"
 	"time"
 
-	"github.com/global-news/news-service/internal/ingestion"
+	"github.com/gin-gonic/gin"
+	"github.com/global-news/news-service/internal/config"
 	"github.com/global-news/news-service/internal/enrichment"
 	"github.com/global-news/news-service/internal/extraction"
+	http_handler "github.com/global-news/news-service/internal/handler/http"
+	"github.com/global-news/news-service/internal/ingestion"
 	"github.com/global-news/news-service/internal/ingestion/connectors"
 	"github.com/global-news/news-service/internal/repository/postgres"
+	redis_repo "github.com/global-news/news-service/internal/repository/redis"
+	"github.com/global-news/news-service/internal/service"
+	"github.com/global-news/news-service/pkg/logger"
 	"github.com/jmoiron/sqlx"
 	_ "github.com/lib/pq"
+	"go.uber.org/zap"
 )
 
 func main() {
-	port := os.Getenv("PORT")
-	if port == "" {
-		port = "8080"
+	cfg, err := config.LoadConfig()
+	if err != nil {
+		cfg = &config.Config{
+			Port:            "8080",
+			AppEnv:          "development",
+			DBHost:          "localhost",
+			DBPort:          "5432",
+			DBUser:          "devuser",
+			DBPass:          "devpassword",
+			DBName:          "globepulse",
+			RedisAddr:       "localhost:6379",
+			CacheTTLMinutes: 5,
+		}
 	}
+
+	logger.InitLogger(cfg.AppEnv)
+	defer func() {
+		if logger.Log != nil {
+			_ = logger.Log.Sync()
+		}
+	}()
+
+	logger.Log.Info("Starting News Service...", zap.String("port", cfg.Port))
 
 	// 1. Setup Database Connection
-	dbHost := os.Getenv("DB_HOST")
-	if dbHost == "" {
-		dbHost = "localhost"
-	}
-	dbPort := os.Getenv("DB_PORT")
-	if dbPort == "" {
-		dbPort = "5432"
-	}
-	dbUser := os.Getenv("DB_USER")
-	if dbUser == "" {
-		dbUser = "devuser"
-	}
-	dbPass := os.Getenv("DB_PASS")
-	if dbPass == "" {
-		dbPass = "devpassword"
-	}
-	dbName := os.Getenv("DB_NAME")
-	if dbName == "" {
-		dbName = "globepulse"
-	}
-
 	dsn := fmt.Sprintf("host=%s port=%s user=%s password=%s dbname=%s sslmode=disable",
-		dbHost, dbPort, dbUser, dbPass, dbName)
+		cfg.DBHost, cfg.DBPort, cfg.DBUser, cfg.DBPass, cfg.DBName)
 
-	db, err := sqlx.Open("postgres", dsn)
+	db, err := sqlx.Connect("postgres", dsn)
 	if err != nil {
-		slog.Error("Failed to open database connection", "error", err)
-	} else {
-		slog.Info("Database connection opened")
+		logger.Log.Warn("Failed to connect to PostgreSQL with sqlx.Connect, attempting sqlx.Open", zap.Error(err))
+		db, err = sqlx.Open("postgres", dsn)
+		if err != nil {
+			logger.Log.Error("Failed to open database connection", zap.Error(err))
+		}
+	}
+	if db != nil {
+		defer db.Close()
 	}
 
-	// 2. Setup Scheduler
+	// 2. Setup Scheduler and Ingestion Pipeline
 	repo := postgres.NewIngestionRepository(db)
-	
+
 	intervalStr := os.Getenv("INGESTION_INTERVAL")
 	interval, err := time.ParseDuration(intervalStr)
 	if err != nil || interval == 0 {
-		interval = 10 * time.Minute // Default safe interval
+		interval = 10 * time.Minute
 	}
 
 	pipeline := enrichment.NewPipeline(
@@ -87,17 +95,16 @@ func main() {
 	ctx, cancel := context.WithCancel(context.Background())
 	go scheduler.Start(ctx)
 
-	// 4. Setup HTTP Routes
-	mux := http.NewServeMux()
-	mux.HandleFunc("/health", func(w http.ResponseWriter, r *http.Request) {
-		w.WriteHeader(http.StatusOK)
-		fmt.Fprint(w, `{"status": "ok"}`)
+	// 4. Setup HTTP Router & Routes
+	router := http_handler.NewRouter(cfg)
+
+	router.GET("/health", func(c *gin.Context) {
+		c.JSON(http.StatusOK, gin.H{"status": "ok"})
 	})
 
-	mux.HandleFunc("/health/ingestion", func(w http.ResponseWriter, r *http.Request) {
-		w.Header().Set("Content-Type", "application/json")
+	router.GET("/health/ingestion", func(c *gin.Context) {
 		stats := scheduler.GetStats()
-		
+
 		status := "healthy"
 		for _, stat := range stats {
 			if s, ok := stat.(map[string]interface{}); ok {
@@ -108,24 +115,28 @@ func main() {
 			}
 		}
 
-		response := map[string]interface{}{
+		c.JSON(http.StatusOK, gin.H{
 			"status":     status,
 			"connectors": stats,
-		}
-
-		json.NewEncoder(w).Encode(response)
+		})
 	})
 
+	// Wire existing NewsHandler
+	newsRepo := postgres.NewNewsRepository(db)
+	cacheRepo := redis_repo.NewCacheRepository(cfg.RedisAddr, cfg.RedisPass)
+	newsService := service.NewNewsService(newsRepo, cacheRepo, cfg.CacheTTLMinutes)
+	http_handler.NewNewsHandler(router, newsService)
+
 	server := &http.Server{
-		Addr:    ":" + port,
-		Handler: mux,
+		Addr:    ":" + cfg.Port,
+		Handler: router,
 	}
 
 	// 5. Start Server
 	go func() {
-		slog.Info("Starting news-service", "port", port)
+		logger.Log.Info("News service listening", zap.String("port", cfg.Port))
 		if err := server.ListenAndServe(); err != nil && err != http.ErrServerClosed {
-			slog.Error("Server error", "error", err)
+			logger.Log.Fatal("Server error", zap.Error(err))
 		}
 	}()
 
@@ -134,23 +145,16 @@ func main() {
 	signal.Notify(stop, os.Interrupt, syscall.SIGTERM)
 	<-stop
 
-	slog.Info("Shutting down gracefully...")
+	logger.Log.Info("Shutting down news-service gracefully...")
 
-	// Cancel scheduler context
 	cancel()
 
-	// Shutdown HTTP server
 	shutdownCtx, shutdownCancel := context.WithTimeout(context.Background(), 10*time.Second)
 	defer shutdownCancel()
 
 	if err := server.Shutdown(shutdownCtx); err != nil {
-		slog.Error("HTTP server shutdown error", "error", err)
+		logger.Log.Error("HTTP server shutdown error", zap.Error(err))
 	}
 
-	// Close DB connection
-	if db != nil {
-		db.Close()
-	}
-
-	slog.Info("Shutdown complete")
+	logger.Log.Info("News service shutdown complete")
 }
