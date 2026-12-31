@@ -18,6 +18,11 @@ type Config struct {
 	RedisPass       string `mapstructure:"REDIS_PASS"`
 	JWTSecret       string `mapstructure:"JWT_SECRET"`
 	TokenExpiration int    `mapstructure:"TOKEN_EXPIRATION_MINUTES"`
+	SMTPHost        string `mapstructure:"SMTP_HOST"`
+	SMTPPort        string `mapstructure:"SMTP_PORT"`
+	SMTPUser        string `mapstructure:"SMTP_USER"`
+	SMTPPass        string `mapstructure:"SMTP_PASS"`
+	SMTPFrom        string `mapstructure:"SMTP_FROM"`
 }
 
 func LoadConfig() (*Config, error) {
@@ -28,6 +33,7 @@ func LoadConfig() (*Config, error) {
 	viper.SetDefault("APP_ENV", "development")
 	viper.SetDefault("TOKEN_EXPIRATION_MINUTES", 60)
 	viper.SetDefault("JWT_SECRET", "super-secret-key-change-in-production")
+	viper.SetDefault("SMTP_PORT", "587")
 
 	if err := viper.ReadInConfig(); err != nil {
 		log.Printf("Warning: .env file not found for auth-service, using environment variables")

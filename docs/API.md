@@ -45,7 +45,27 @@ Routes stay on the service that already implements them. In Docker, Nginx expose
   - `new_password` (string, required): Replacement password (min 8 chars).
 - **Success Response:** `200 OK` `{ "message": "Password reset successfully" }`
 - **Error Responses:** `400 Bad Request` (validation), `401 Unauthorized` (`Invalid credentials`), `500 Internal Server Error`.
-- This is not an email-recovery flow. There is still no OTP. It no longer updates a password from the email alone.
+- Knowing the current password is still the signed-in change path.
+
+### 3a. Start password recovery
+- **Method:** `POST`
+- **Endpoint:** `/api/v1/auth/forgot-password`
+- **Request Body:** `email`
+- **Success Response:** `200 OK`. The message is the same when the email is unknown. A code is stored in Redis for 15 minutes and mailed only when `SMTP_HOST` is set. The code is not in the response.
+
+### 3b. Finish password recovery
+- **Method:** `POST`
+- **Endpoint:** `/api/v1/auth/recover`
+- **Request Body:** `email`, `reset_code`, `new_password` (min 8)
+- **Success Response:** `200 OK`
+- **Error Responses:** `400`, `401 Invalid credentials` for a bad or expired code.
+
+### 3c. List users
+- **Method:** `GET`
+- **Endpoint:** `/api/v1/auth/admin/users`
+- **Auth Required:** Bearer token whose role is `admin`
+- **Success Response:** `200 OK` `{ "data": [...] }` without password hashes
+- **Error Responses:** `401`, `403 forbidden`
 
 ### 4. Get Profile
 - **Method:** `GET`

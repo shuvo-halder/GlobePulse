@@ -30,3 +30,34 @@ export async function loadGlobalMetrics(): Promise<CountryMetric[]> {
   const body = (await response.json()) as { data?: CountryMetric[] };
   return body.data ?? [];
 }
+
+export type AnalysisResult = {
+  news_id: string;
+  summary: string;
+  sentiment_label: string;
+  sentiment_score: number;
+  event_type: string;
+  importance_score: number;
+  ai_insights: string;
+};
+
+export async function requestAnalysis(event: { id: string; title: string; summary: string }): Promise<void> {
+  const response = await fetch("/api/v1/analysis/analyze", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      id: event.id,
+      title: event.title,
+      content: event.summary || event.title,
+      language: "en",
+    }),
+  });
+  if (!response.ok) throw new Error(`ai-service ${response.status}`);
+}
+
+export async function loadAnalysis(id: string): Promise<AnalysisResult | null> {
+  const response = await fetch(`/api/v1/analysis/result/${encodeURIComponent(id)}`);
+  if (response.status === 404) return null;
+  if (!response.ok) throw new Error(`ai-service ${response.status}`);
+  return (await response.json()) as AnalysisResult;
+}

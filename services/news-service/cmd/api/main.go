@@ -93,7 +93,11 @@ func main() {
 	scheduler.SetEntityPipeline(entityPipeline)
 	scheduler.Register(connectors.NewGDELTConnector())
 	scheduler.Register(connectors.NewUSGSConnector())
-	scheduler.Register(connectors.NewReliefWebConnector())
+	if os.Getenv("RELIEFWEB_API_URL") != "" {
+		scheduler.Register(connectors.NewReliefWebConnector())
+	} else {
+		logger.Log.Warn("ReliefWeb connector is off. v1 was decommissioned; set RELIEFWEB_API_URL after ReliefWeb approves an appname")
+	}
 	scheduler.Register(connectors.NewEONETConnector())
 	scheduler.Register(connectors.NewGDACSConnector())
 
