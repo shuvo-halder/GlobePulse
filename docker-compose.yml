@@ -15,6 +15,11 @@ services:
       POSTGRES_DB: ${POSTGRES_DB}
     volumes:
       - pgdata:/var/lib/postgresql/data
+      - ./services/auth-service/migrations/000001_create_users_table.up.sql:/docker-entrypoint-initdb.d/01_auth.sql:ro
+      - ./services/news-service/migrations/000001_create_threat_events_schema.up.sql:/docker-entrypoint-initdb.d/02_threats.sql:ro
+      - ./services/news-service/migrations/000002_create_intelligence_entities_schema.up.sql:/docker-entrypoint-initdb.d/03_entities.sql:ro
+      - ./services/country-service/migrations/000001_create_countries_table.up.sql:/docker-entrypoint-initdb.d/04_countries.sql:ro
+      - ./services/analytics-service/migrations/000001_create_analytics_tables.up.sql:/docker-entrypoint-initdb.d/05_analytics.sql:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
       interval: 5s
@@ -247,10 +252,14 @@ services:
       timeout: 3s
       retries: 3
     depends_on:
-      - auth-service
-      - news-service
-      - country-service
-      - analytics-service
+      auth-service:
+        condition: service_healthy
+      news-service:
+        condition: service_healthy
+      country-service:
+        condition: service_healthy
+      analytics-service:
+        condition: service_healthy
 
 volumes:
   pgdata:

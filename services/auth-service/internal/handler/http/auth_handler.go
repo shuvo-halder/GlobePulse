@@ -86,8 +86,12 @@ func (h *AuthHandler) ResetPassword(c *gin.Context) {
 		return
 	}
 
-	err := h.AuthUseCase.ResetPassword(c.Request.Context(), req.Email, req.NewPassword)
+	err := h.AuthUseCase.ResetPassword(c.Request.Context(), req.Email, req.CurrentPassword, req.NewPassword)
 	if err != nil {
+		if err.Error() == "invalid credentials" {
+			c.JSON(http.StatusUnauthorized, gin.H{"error": "Invalid credentials"})
+			return
+		}
 		c.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to reset password"})
 		return
 	}

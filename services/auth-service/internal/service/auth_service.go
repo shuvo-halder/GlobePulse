@@ -129,10 +129,10 @@ func (s *authService) VerifyEmail(ctx context.Context, token string) error {
 	return nil
 }
 
-func (s *authService) ResetPassword(ctx context.Context, email, newPassword string) error {
+func (s *authService) ResetPassword(ctx context.Context, email, currentPassword, newPassword string) error {
 	user, err := s.userRepo.GetByEmail(ctx, email)
-	if err != nil || user == nil {
-		return errors.New("user not found")
+	if err != nil || user == nil || !hash.CheckPasswordHash(currentPassword, user.PasswordHash) {
+		return errors.New("invalid credentials")
 	}
 
 	hashedPassword, err := hash.HashPassword(newPassword)
