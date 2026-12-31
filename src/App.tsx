@@ -4,6 +4,7 @@ import { Activity, ShieldAlert, Globe2, Radio, Search } from 'lucide-react';
 import { formatDistanceToNow } from 'date-fns';
 import { AreaChart, Area, ResponsiveContainer } from 'recharts';
 import type { NewsEvent } from './lib/data';
+import { loadCountry, loadGlobalMetrics, type CountryMetric, type CountryProfile } from './lib/desk';
 import { loadThreats, type FeedState } from './lib/threats';
 
 export default function App() {
@@ -12,6 +13,9 @@ export default function App() {
   const [events, setEvents] = useState<NewsEvent[]>([]);
   const [feed, setFeed] = useState<FeedState>('loading');
   const [feedError, setFeedError] = useState('');
+  const [profile, setProfile] = useState<CountryProfile | null>(null);
+  const [profileState, setProfileState] = useState<'idle' | 'loading' | 'ready' | 'missing' | 'offline'>('idle');
+  const [metrics, setMetrics] = useState<CountryMetric[]>([]);
 
   useEffect(() => {
     let cancelled = false;
@@ -36,6 +40,44 @@ export default function App() {
       window.clearTimeout(handle);
     };
   }, [searchQuery]);
+
+  useEffect(() => {
+    let cancelled = false;
+    if (!selectedCountry) {
+      setProfile(null);
+      setProfileState('idle');
+      return;
+    }
+    setProfileState('loading');
+    loadCountry(selectedCountry)
+      .then((row) => {
+        if (cancelled) return;
+        setProfile(row);
+        setProfileState(row ? 'ready' : 'missing');
+      })
+      .catch(() => {
+        if (cancelled) return;
+        setProfile(null);
+        setProfileState('offline');
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [selectedCountry]);
+
+  useEffect(() => {
+    let cancelled = false;
+    loadGlobalMetrics()
+      .then((rows) => {
+        if (!cancelled) setMetrics(rows);
+      })
+      .catch(() => {
+        if (!cancelled) setMetrics([]);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [events.length]);
 
   const countryEvents = useMemo(() => {
     if (!selectedCountry) return [];
@@ -179,14 +221,23 @@ export default function App() {
           {selectedCountry ? (
             <div className="bg-zinc-900/60 backdrop-blur-xl border border-white/10 rounded-xl overflow-hidden shadow-2xl">
               <div className="p-4 border-b border-white/5 bg-white/5">
-                <h2 className="font-semibold text-lg text-white mb-1">{selectedCountry}</h2>
+                <h2 className="font-semibold text-lg text-white mb-1">{profile?.name || selectedCountry}</h2>
                 <div className="flex items-center gap-2 text-xs font-mono text-slate-400">
-                  <span>{countryEvents.length} matching events in this page</span>
+                  <span>{profile ? `${profile.country_code} · ${profile.region || 'region unknown'}` : 'country-service'}</span>
                 </div>
               </div>
               <div className="p-4 space-y-4">
                 <div className="space-y-2">
-                  <h4 className="text-xs font-semibold text-slate-500 uppercase tracking-wider">From news-service</h4>
+                  <h4 className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Open country profile</h4>
+                  {profileState === 'loading' && <p className="text-sm text-slate-400">Loading country-service...</p>}
+                  {profileState === 'offline' && <p className="text-sm text-slate-300">country-service is offline. Counts below are from the threat page only.</p>}
+                  {profileState === 'missing' && <p className="text-sm text-slate-300">No mledoze/countries row matches this name yet.</p>}
+                  {profile && (
+                    <p className="text-sm text-slate-300 leading-relaxed">
+                      Population is not published in this open snapshot. Risk {profile.risk_score.toFixed(0)} is the last 7 days of stored threat events. Center {profile.lat.toFixed(1)}, {profile.lng.toFixed(1)}.
+                    </p>
+                  )}
+                </div>
                   {countryEvents.length === 0 ? (
                     <p className="text-sm text-slate-300 leading-relaxed">
                       No row in the current threat page uses this name. Country polygons and source country strings do not always match.
@@ -200,7 +251,6 @@ export default function App() {
                       ))}
                     </ul>
                   )}
-                </div>
 
                 <div className="grid grid-cols-2 gap-2">
                   <div className="bg-white/5 border border-white/5 p-3 rounded-lg">
@@ -245,27 +295,25 @@ export default function App() {
           )}
 
           <div className="bg-zinc-900/60 backdrop-blur-xl border border-white/10 rounded-xl overflow-hidden shadow-2xl p-4">
-            <h3 className="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-4">Loaded page</h3>
-            <div className="space-y-4">
-              <div>
-                <div className="flex justify-between text-xs mb-1">
-                  <span className="text-slate-400">Geolocated events</span>
-                  <span className="font-mono text-cyan-400">{events.length}</span>
-                </div>
-                <div className="h-1 bg-white/10 rounded overflow-hidden">
-                  <div className="h-full bg-cyan-500" style={{ width: `${Math.min(100, events.length)}%` }}></div>
-                </div>
+            <h3 className="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-4">Analytics rollup</h3>
+            {metrics.length === 0 ? (
+              <p className="text-xs text-slate-500">No country_metrics yet. analytics-service fills them from threat_events after countries are seeded.</p>
+            ) : (
+              <div className="space-y-3">
+                {metrics.slice(0, 4).map((metric) => (
+                  <div key={metric.country_code}>
+                    <div className="flex justify-between text-xs mb-1">
+                      <span className="text-slate-400">{metric.country_code}</span>
+                      <span className="font-mono text-cyan-400">{metric.total_events}</span>
+                    </div>
+                    <div className="h-1 bg-white/10 rounded overflow-hidden">
+                      <div className="h-full bg-cyan-500" style={{ width: `${Math.min(100, metric.total_events)}%` }}></div>
+                    </div>
+                  </div>
+                ))}
               </div>
-              <div>
-                <div className="flex justify-between text-xs mb-1">
-                  <span className="text-slate-400">High severity or confidence</span>
-                  <span className="font-mono text-red-400">{critical}</span>
-                </div>
-                <div className="h-1 bg-white/10 rounded overflow-hidden">
-                  <div className="h-full bg-red-500" style={{ width: `${events.length ? Math.round((critical / events.length) * 100) : 0}%` }}></div>
-                </div>
-              </div>
-            </div>
+            )}
+            <div className="mt-4 text-[10px] font-mono text-slate-500">PAGE {events.length} · HOT {critical}</div>
           </div>
         </div>
       </main>

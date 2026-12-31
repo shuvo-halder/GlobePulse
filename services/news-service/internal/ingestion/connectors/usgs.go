@@ -19,7 +19,7 @@ type USGSConnector struct {
 func NewUSGSConnector() *USGSConnector {
 	return &USGSConnector{
 		client: ingestion.NewHTTPClient(10*time.Second, 3),
-		apiURL: "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/all_hour.geojson",
+		apiURL: "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/4.5_day.geojson",
 	}
 }
 
@@ -146,21 +146,21 @@ func (c *USGSConnector) Normalize(record domain.ExternalRecord) (*domain.ThreatE
 	}
 
 	return &domain.ThreatEvent{
-		ID:              uuid.New(),
-		Title:           f.Properties.Title,
-		Description:     f.Properties.Title, // Using title which usually contains "M X.X - Place"
-		EventType:       eventType,
-		Category:        "natural_disaster",
-		Severity:        severity,
-		Confidence:      100.0,
-		OccurredAt:      record.PublishedAt,
-		DetectedAt:      detectedAt,
-		Latitude:        &lat,
-		Longitude:       &lon,
-		LocationDetails: f.Properties.Place,
-		Status:          f.Properties.Status,
-		Metadata:        metaBytes,
-		HasNoLocation:   false,
+		ID:               uuid.New(),
+		Title:            f.Properties.Title,
+		Description:      f.Properties.Title, // Using title which usually contains "M X.X - Place"
+		EventType:        eventType,
+		Category:         "natural_disaster",
+		Severity:         severity,
+		Confidence:       100.0,
+		OccurredAt:       record.PublishedAt,
+		DetectedAt:       detectedAt,
+		Latitude:         &lat,
+		Longitude:        &lon,
+		LocationDetails:  f.Properties.Place,
+		Status:           f.Properties.Status,
+		Metadata:         metaBytes,
+		HasNoLocation:    false,
 		EventTimeUnknown: false,
 	}, nil
 }

@@ -96,8 +96,12 @@ func (c *HTTPClient) Get(ctx context.Context, url string) ([]byte, error) {
 }
 
 func (c *HTTPClient) calculateBackoff(attempt int) time.Duration {
-	// Exponential backoff: base * 2^(attempt-1)
-	backoff := float64(c.backoffBase) * float64(uint(1)<<(attempt-1))
+	// Exponential backoff: base * 2^(attempt-1). The first failure is attempt 0.
+	exp := attempt
+	if exp < 1 {
+		exp = 1
+	}
+	backoff := float64(c.backoffBase) * float64(uint(1)<<(exp-1))
 	if backoff > float64(c.backoffMax) {
 		backoff = float64(c.backoffMax)
 	}

@@ -7,6 +7,8 @@ CREATE TABLE countries (
     sentiment FLOAT DEFAULT 0.0,
     trending_topics JSONB DEFAULT '[]',
     related_countries JSONB DEFAULT '[]',
+    lat DOUBLE PRECISION,
+    lng DOUBLE PRECISION,
     created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
 );

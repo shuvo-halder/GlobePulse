@@ -14,6 +14,7 @@ import (
 	http_handler "github.com/global-news/country-service/internal/handler/http"
 	"github.com/global-news/country-service/internal/repository/postgres"
 	redis_repo "github.com/global-news/country-service/internal/repository/redis"
+	"github.com/global-news/country-service/internal/seed"
 	"github.com/global-news/country-service/internal/service"
 	"github.com/global-news/country-service/pkg/logger"
 	"github.com/jmoiron/sqlx"
@@ -58,6 +59,12 @@ func main() {
 	}
 	if db != nil {
 		defer db.Close()
+		inserted, source, err := seed.Ensure(context.Background(), db)
+		if err != nil {
+			logger.Log.Warn("country seed failed", zap.Error(err))
+		} else {
+			logger.Log.Info("country dataset ready", zap.Int("inserted", inserted), zap.String("source", source))
+		}
 	}
 
 	countryRepo := postgres.NewCountryRepository(db)

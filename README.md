@@ -35,16 +35,17 @@ A detailed breakdown of the codebase can be found in [Project Structure](docs/PR
 
 ## Main Modules
 - **Frontend Dashboard:** 3D globe and feed backed by `GET /api/v1/threats`. Rows without coordinates are skipped. If news-service is down the feed shows offline instead of mock events.
-- **News Service:** USGS / GDELT / ReliefWeb ingestion into `threat_events`, plus the existing `/api/v1/news` article routes.
+- **News Service:** USGS M4.5+ day feed, GDELT, NASA EONET, and GDACS ingest into `threat_events`. ReliefWeb stays registered, but its v1 API now returns HTTP 410; set `RELIEFWEB_API_URL` after ReliefWeb approves an appname. `/api/v1/news` still reads `news_articles`.
 - **Auth Service:** Registration, login, JWT/Redis sessions. Password change requires the current password.
-- **Country and Analytics Services:** Existing country and metrics routes. They are not folded into news-service.
-- **AI Service:** Existing FastAPI analysis routes under `/api/v1/analysis`. The globe does not invent a second AI producer.
+- **Country Service:** Seeds countries from the open [mledoze/countries](https://github.com/mledoze/countries) dataset when the table is empty, and keeps a snapshot in the binary if that fetch fails.
+- **Analytics Service:** Existing metrics routes. A rollup copies the last 14 days of `threat_events` into `country_metrics` and updates `countries.risk_score`.
+- **AI Service:** Existing FastAPI analysis routes under `/api/v1/analysis`. The globe does not call it yet.
 
 ## Requirements
 To run this project locally, you need:
 - Docker and Docker Compose (v2)
 - Node.js (v20+)
-- Go (1.21+) (for local backend development)
+- Go (1.25+) (for local backend development)
 
 ## Installation & Development
 1. **Clone the repository:**
@@ -76,7 +77,9 @@ docker volume rm globepulse_pgdata
 docker compose up -d
 ```
 
-`news_articles` is separate from `threat_events` and is not created by these init scripts. The globe uses `threat_events`.
+`news_articles` is created by `000003_create_news_articles.up.sql` and again, idempotently, when news-service starts. The globe still reads `threat_events`, not articles.
+
+news-service also creates its threat tables on startup if they are missing. country-service creates `countries` and fills it. analytics-service creates its metrics tables and rolls threat rows up. An existing volume does not need to be deleted for those three. Auth tables still come from the Postgres init scripts.
 
 ## Build
 To build the frontend statically:

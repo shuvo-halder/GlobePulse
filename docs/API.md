@@ -73,7 +73,7 @@ Routes stay on the service that already implements them. In Docker, Nginx expose
 - **Method:** `GET`
 - **Endpoint:** `/api/v1/threats`
 - **Auth Required:** Public
-- **Purpose:** Read `threat_events` written by the existing USGS, GDELT, and ReliefWeb ingestion. This is the globe feed. It does not read `news_articles`.
+- **Purpose:** Read `threat_events` written by USGS (M4.5+ past day), GDELT, NASA EONET, and GDACS. ReliefWeb remains in the scheduler, but v1 is decommissioned upstream. Rows are not invented coordinates: a place string can set the country name, and only the source's own lat/lng is stored. This feed does not read `news_articles`.
 - **Query:**
   - `limit` (default 50, max 200)
   - `offset` (default 0)

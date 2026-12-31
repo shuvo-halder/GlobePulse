@@ -1,6 +1,6 @@
 module github.com/global-news/analytics-service
 
-go 1.21
+go 1.25.0
 
 replace github.com/global-news/shared-types => ../../packages/shared-types
 

@@ -11,13 +11,13 @@ This document lists the technical debt, missing implementations, and architectur
 
 ### 2. Globe no longer renders the mock catalog
 - **Was:** `App.tsx` rendered `mockEvents` and never called a service.
-- **Now:** The feed, rings, labels, ticker, and side counts come from `GET /api/v1/threats` on the existing news-service. `src/lib/data.ts` still contains sample rows, but the dashboard does not use them. Offline and empty states stay empty.
-- **Still open:** The country polygon click matches source country strings loosely. The right-hand panel does not call `ai-service`.
+- **Now:** The feed, rings, labels, ticker, and side counts come from `GET /api/v1/threats` on the existing news-service. Selecting a country also calls `GET /api/v1/countries` and the metrics panel calls `GET /api/v1/analytics/global`. `src/lib/data.ts` still contains sample rows, but the dashboard does not use them.
+- **Still open:** Polygon names and source country strings can still miss. The panel does not call `ai-service`.
 
 ### 3. Services are not health-only anymore
 - **Was:** Docs treated news, country, and analytics as `/health` stubs.
-- **Now:** news-service ingests into `threat_events` and lists them. Country and analytics already expose their `/api/v1/countries` and `/api/v1/analytics` routes. Those routes were not moved.
-- **Still open:** `GET /api/v1/news` reads `news_articles`, which is a different table from `threat_events` and is not created by the compose init mounts.
+- **Now:** news-service ingests USGS, GDELT, NASA EONET, and GDACS into `threat_events` and lists them. Country-service seeds the open mledoze/countries dataset. Analytics rolls those events into `country_metrics`.
+- **Still open:** ReliefWeb v1 returns HTTP 410 and v2 needs an approved appname (`RELIEFWEB_API_URL`). GDELT articles still have no coordinates, and the geo enricher will not invent any. `GET /api/v1/news` is a separate article table from the globe.
 
 ## High Issues
 
@@ -38,8 +38,8 @@ This document lists the technical debt, missing implementations, and architectur
 
 ### 8. Schema init only runs on a new Postgres volume
 - **Was:** Auth, threat, entity, country, and analytics SQL files existed, but compose did not apply them.
-- **Now:** Those `*.up.sql` files are mounted into `docker-entrypoint-initdb.d` in filename order `01` through `05`.
-- **Still open:** An existing `globepulse_pgdata` volume will not re-run init. Drop the volume to apply them. `news_articles` is still unmigrated.
+- **Now:** Compose still mounts `01` through `06` for a new volume. news-service, country-service, and analytics-service also run `CREATE TABLE IF NOT EXISTS` on startup, and country-service seeds countries when the table is empty.
+- **Still open:** Auth tables are still init-script only. An old volume that never created `users` still needs the Postgres entrypoint, or a manual apply of the auth migration.
 
 ## Informational Issues
 

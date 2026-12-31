@@ -15,6 +15,7 @@ import (
 	http_handler "github.com/global-news/analytics-service/internal/handler/http"
 	"github.com/global-news/analytics-service/internal/repository/postgres"
 	redis_repo "github.com/global-news/analytics-service/internal/repository/redis"
+	"github.com/global-news/analytics-service/internal/rollup"
 	"github.com/global-news/analytics-service/internal/service"
 	"github.com/global-news/analytics-service/pkg/logger"
 	"github.com/global-news/analytics-service/pkg/rabbitmq"
@@ -67,9 +68,9 @@ func main() {
 	cacheRepo := redis_repo.NewCacheRepository(cfg.RedisAddr, cfg.RedisPass)
 	analyticsService := service.NewAnalyticsService(analyticsRepo, cacheRepo, cfg.CacheTTLMinutes)
 
-	// Setup RabbitMQ consumer
 	consumerCtx, consumerCancel := context.WithCancel(context.Background())
 	defer consumerCancel()
+	rollup.Start(consumerCtx, db)
 
 	if cfg.RabbitMQURL != "" {
 		rmqClient, err := rabbitmq.NewRabbitMQClient(cfg.RabbitMQURL)

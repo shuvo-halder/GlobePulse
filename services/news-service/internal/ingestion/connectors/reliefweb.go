@@ -3,6 +3,7 @@ package connectors
 import (
 	"context"
 	"encoding/json"
+	"os"
 	"time"
 
 	"github.com/global-news/news-service/internal/domain"
@@ -16,9 +17,16 @@ type ReliefWebConnector struct {
 }
 
 func NewReliefWebConnector() *ReliefWebConnector {
+	// ReliefWeb v1 was decommissioned (HTTP 410). v2 requires an approved appname.
+	// Set RELIEFWEB_API_URL when that appname exists; until then this connector
+	// keeps the previous URL and the scheduler records the upstream failure.
+	apiURL := os.Getenv("RELIEFWEB_API_URL")
+	if apiURL == "" {
+		apiURL = "https://api.reliefweb.int/v1/reports?appname=globepulse&limit=10&preset=latest"
+	}
 	return &ReliefWebConnector{
 		client: ingestion.NewHTTPClient(10*time.Second, 3),
-		apiURL: "https://api.reliefweb.int/v1/reports?appname=globepulse&limit=10&preset=latest",
+		apiURL: apiURL,
 	}
 }
 
@@ -57,7 +65,7 @@ func (c *ReliefWebConnector) Fetch(ctx context.Context) ([]domain.ExternalRecord
 		}
 
 		raw, _ := json.Marshal(r)
-		
+
 		var pubTime time.Time
 		if parsed, err := time.Parse(time.RFC3339, r.Fields.Date.Created); err == nil {
 			pubTime = parsed
@@ -81,9 +89,9 @@ func (c *ReliefWebConnector) Normalize(record domain.ExternalRecord) (*domain.Th
 	}
 
 	return &domain.ThreatEvent{
-		ID:              uuid.New(),
-		Title:           r.Fields.Title,
-		Description:     "Humanitarian report/update via ReliefWeb.",
+		ID:               uuid.New(),
+		Title:            r.Fields.Title,
+		Description:      "Humanitarian report/update via ReliefWeb.",
 		EventType:        "humanitarian_report",
 		Category:         "humanitarian",
 		Severity:         "unknown",
