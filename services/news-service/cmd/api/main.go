@@ -14,6 +14,7 @@ import (
 	"github.com/global-news/news-service/internal/enrichment"
 	"github.com/global-news/news-service/internal/extraction"
 	http_handler "github.com/global-news/news-service/internal/handler/http"
+	"github.com/global-news/news-service/internal/handler/http/middleware"
 	"github.com/global-news/news-service/internal/ingestion"
 	"github.com/global-news/news-service/internal/ingestion/connectors"
 	"github.com/global-news/news-service/internal/repository/postgres"
@@ -92,6 +93,7 @@ func main() {
 	scheduler := ingestion.NewScheduler(repo, pipeline, interval)
 	scheduler.SetEntityPipeline(entityPipeline)
 	scheduler.Register(connectors.NewGDELTConnector())
+	scheduler.Register(connectors.NewGKGConnector())
 	scheduler.Register(connectors.NewUSGSConnector())
 	if os.Getenv("RELIEFWEB_API_URL") != "" {
 		scheduler.Register(connectors.NewReliefWebConnector())
@@ -135,7 +137,7 @@ func main() {
 	newsRepo := postgres.NewNewsRepository(db)
 	cacheRepo := redis_repo.NewCacheRepository(cfg.RedisAddr, cfg.RedisPass)
 	newsService := service.NewNewsService(newsRepo, cacheRepo, cfg.CacheTTLMinutes)
-	http_handler.NewNewsHandler(router, newsService)
+	http_handler.NewNewsHandler(router, newsService, middleware.RequireSession(cfg.JWTSecret, cfg.RedisAddr, cfg.RedisPass))
 	http_handler.NewThreatHandler(router, repo)
 
 	server := &http.Server{

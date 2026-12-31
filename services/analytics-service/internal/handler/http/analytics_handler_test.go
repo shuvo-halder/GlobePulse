@@ -58,7 +58,7 @@ func TestAnalyticsHandler_Routes(t *testing.T) {
 	})
 
 	mockUC := &mockAnalyticsUseCase{}
-	http_handler.NewAnalyticsHandler(router, mockUC)
+	http_handler.NewAnalyticsHandler(router, mockUC, nil)
 
 	// Test GET /health
 	wHealth := httptest.NewRecorder()

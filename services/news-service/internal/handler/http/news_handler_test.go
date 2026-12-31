@@ -51,7 +51,7 @@ func TestNewsHandler_Routes(t *testing.T) {
 	})
 
 	mockUC := &mockNewsUseCase{}
-	http_handler.NewNewsHandler(router, mockUC)
+	http_handler.NewNewsHandler(router, mockUC, nil)
 
 	// Test /health
 	wHealth := httptest.NewRecorder()

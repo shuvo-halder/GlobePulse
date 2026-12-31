@@ -13,6 +13,7 @@ import (
 	"github.com/global-news/analytics-service/internal/config"
 	"github.com/global-news/analytics-service/internal/event"
 	http_handler "github.com/global-news/analytics-service/internal/handler/http"
+	"github.com/global-news/analytics-service/internal/handler/http/middleware"
 	"github.com/global-news/analytics-service/internal/repository/postgres"
 	redis_repo "github.com/global-news/analytics-service/internal/repository/redis"
 	"github.com/global-news/analytics-service/internal/rollup"
@@ -97,7 +98,7 @@ func main() {
 		c.JSON(http.StatusOK, gin.H{"status": "ok"})
 	})
 
-	http_handler.NewAnalyticsHandler(router, analyticsService)
+	http_handler.NewAnalyticsHandler(router, analyticsService, middleware.RequireSession(cfg.JWTSecret, cfg.RedisAddr, cfg.RedisPass))
 
 	srv := &http.Server{
 		Addr:    ":" + cfg.Port,

@@ -12,12 +12,15 @@ type CountryHandler struct {
 	CountryUseCase domain.CountryUseCase
 }
 
-func NewCountryHandler(r *gin.Engine, us domain.CountryUseCase) {
+func NewCountryHandler(r *gin.Engine, us domain.CountryUseCase, auth gin.HandlerFunc) {
 	handler := &CountryHandler{
 		CountryUseCase: us,
 	}
 
 	api := r.Group("/api/v1/countries")
+	if auth != nil {
+		api.Use(auth)
+	}
 	{
 		api.GET("", handler.List)
 		api.GET("/:code", handler.GetDetails)

@@ -7,7 +7,7 @@ This document lists the technical debt, missing implementations, and architectur
 ### 1. Password change is still not account recovery
 - **Was:** `POST /api/v1/auth/reset-password` set a new password from the email alone.
 - **Now:** The handler requires `current_password`, checks it with bcrypt, and returns `401 Invalid credentials` for both an unknown email and a wrong password. Sessions for that user are cleared only after a successful change.
-- **Still open:** Delivery needs `SMTP_HOST`. Without it, production only stores the code in Redis and logs that mail is not configured. `APP_ENV=development` logs the code on the server. The code is never returned in the HTTP body.
+- **Still open:** Delivery uses SMTP. Compose points that at Mailpit (`http://127.0.0.1:8025`) unless `SMTP_HOST` is a real provider. The code is never returned in the HTTP body.
 
 ### 2. Globe no longer renders the mock catalog
 - **Was:** `App.tsx` rendered `mockEvents` and never called a service.
@@ -17,7 +17,7 @@ This document lists the technical debt, missing implementations, and architectur
 ### 3. Services are not health-only anymore
 - **Was:** Docs treated news, country, and analytics as `/health` stubs.
 - **Now:** news-service ingests USGS, GDELT, NASA EONET, and GDACS into `threat_events` and lists them. Country-service seeds the open mledoze/countries dataset. Analytics rolls those events into `country_metrics`.
-- **Still open:** ReliefWeb stays unregistered until `RELIEFWEB_API_URL` is set, because v1 returns HTTP 410 and v2 rejects unapproved app names. GDELT's document API has no coordinates and its geo API returns 404, so those rows stay off the globe. `GET /api/v1/news` is still a separate article table.
+- **Still open:** ReliefWeb stays unregistered until `RELIEFWEB_API_URL` is set. GDELT's document API still has no coordinates. A second connector reads the GKG export and keeps only city-level points (location type 3 or 4). Country centroids in that file are skipped. The public geo API still returns 404.
 
 ## High Issues
 
@@ -31,8 +31,8 @@ This document lists the technical debt, missing implementations, and architectur
 ## Medium Issues
 
 ### 6. Role check is limited to the user list
-- **Now:** `RequireRole` sits on `GET /api/v1/auth/admin/users`. A normal user token receives 403.
-- **Still open:** News, country, analytics, and AI routes do not check the auth-service JWT.
+- **Now:** `RequireRole` sits on `GET /api/v1/auth/admin/users`. Country, analytics, AI analyze/result, and `POST /api/v1/news` also require a bearer token whose session still exists in Redis DB 1. `GET /api/v1/threats` stays public so the globe can load.
+- **Still open:** Other news reads are still public. A logged-out token is rejected only when the Redis session is gone.
 
 ### 7. Unused Dependencies
 - **Description:** The frontend `package.json` includes `express` and `dotenv`, which are unused in a Vite-based SPA deployed via Nginx.

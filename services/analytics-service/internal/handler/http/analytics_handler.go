@@ -12,12 +12,15 @@ type AnalyticsHandler struct {
 	AnalyticsUseCase domain.AnalyticsUseCase
 }
 
-func NewAnalyticsHandler(r *gin.Engine, us domain.AnalyticsUseCase) {
+func NewAnalyticsHandler(r *gin.Engine, us domain.AnalyticsUseCase, auth gin.HandlerFunc) {
 	handler := &AnalyticsHandler{
 		AnalyticsUseCase: us,
 	}
 
 	api := r.Group("/api/v1/analytics")
+	if auth != nil {
+		api.Use(auth)
+	}
 	{
 		api.GET("/country/:code", handler.GetCountryMetrics)
 		api.GET("/global", handler.GetGlobalMetrics)

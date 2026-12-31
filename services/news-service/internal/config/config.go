@@ -16,6 +16,7 @@ type Config struct {
 	DBName          string `mapstructure:"DB_NAME"`
 	RedisAddr       string `mapstructure:"REDIS_ADDR"`
 	RedisPass       string `mapstructure:"REDIS_PASS"`
+	JWTSecret       string `mapstructure:"JWT_SECRET"`
 	CacheTTLMinutes int    `mapstructure:"CACHE_TTL_MINUTES"`
 }
 
