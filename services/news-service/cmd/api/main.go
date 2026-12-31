@@ -18,6 +18,7 @@ import (
 	"github.com/global-news/news-service/internal/ingestion/connectors"
 	"github.com/global-news/news-service/internal/repository/postgres"
 	redis_repo "github.com/global-news/news-service/internal/repository/redis"
+	"github.com/global-news/news-service/internal/schema"
 	"github.com/global-news/news-service/internal/service"
 	"github.com/global-news/news-service/pkg/logger"
 	"github.com/jmoiron/sqlx"
@@ -64,6 +65,9 @@ func main() {
 	}
 	if db != nil {
 		defer db.Close()
+		if err := schema.Ensure(db); err != nil {
+			logger.Log.Warn("schema ensure failed", zap.Error(err))
+		}
 	}
 
 	// 2. Setup Scheduler and Ingestion Pipeline
@@ -90,6 +94,8 @@ func main() {
 	scheduler.Register(connectors.NewGDELTConnector())
 	scheduler.Register(connectors.NewUSGSConnector())
 	scheduler.Register(connectors.NewReliefWebConnector())
+	scheduler.Register(connectors.NewEONETConnector())
+	scheduler.Register(connectors.NewGDACSConnector())
 
 	// 3. Start Scheduler in Background
 	ctx, cancel := context.WithCancel(context.Background())

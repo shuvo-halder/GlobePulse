@@ -6,6 +6,8 @@ import (
 	"net/http/httptest"
 	"testing"
 	"time"
+
+	"github.com/global-news/news-service/internal/domain"
 )
 
 func TestUSGSConnector_FetchAndNormalize(t *testing.T) {
@@ -117,7 +119,7 @@ func TestUSGSConnector_FetchAndNormalize(t *testing.T) {
 	if event1.HasNoLocation {
 		t.Errorf("expected HasNoLocation to be false for USGS earthquake")
 	}
-	
+
 	expectedOccurredAt := time.UnixMilli(1697624100000)
 	if !event1.OccurredAt.Equal(expectedOccurredAt) {
 		t.Errorf("expected OccurredAt %v, got %v", expectedOccurredAt, event1.OccurredAt)
@@ -142,7 +144,7 @@ func TestUSGSConnector_FetchAndNormalize(t *testing.T) {
 
 func TestUSGSConnector_InvalidCoordinates(t *testing.T) {
 	connector := NewUSGSConnector()
-	
+
 	// Test missing coordinates
 	missingCoordsJSON := `{"id": "test1", "properties": {"mag": 4.5}, "geometry": {"coordinates": []}}`
 	_, err := connector.Normalize(domain.ExternalRecord{RawMetadata: []byte(missingCoordsJSON)})

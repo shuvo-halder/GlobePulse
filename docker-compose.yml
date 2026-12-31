@@ -20,6 +20,7 @@ services:
       - ./services/news-service/migrations/000002_create_intelligence_entities_schema.up.sql:/docker-entrypoint-initdb.d/03_entities.sql:ro
       - ./services/country-service/migrations/000001_create_countries_table.up.sql:/docker-entrypoint-initdb.d/04_countries.sql:ro
       - ./services/analytics-service/migrations/000001_create_analytics_tables.up.sql:/docker-entrypoint-initdb.d/05_analytics.sql:ro
+      - ./services/news-service/migrations/000003_create_news_articles.up.sql:/docker-entrypoint-initdb.d/06_news_articles.sql:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
       interval: 5s

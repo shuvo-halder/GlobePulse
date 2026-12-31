@@ -1,0 +1,1773 @@
+[
+  {
+    "code": "ABW",
+    "name": "Aruba",
+    "region": "Americas",
+    "lat": 12.5,
+    "lng": -69.96666666
+  },
+  {
+    "code": "AFG",
+    "name": "Afghanistan",
+    "region": "Asia",
+    "lat": 33.0,
+    "lng": 65.0
+  },
+  {
+    "code": "AGO",
+    "name": "Angola",
+    "region": "Africa",
+    "lat": -12.5,
+    "lng": 18.5
+  },
+  {
+    "code": "AIA",
+    "name": "Anguilla",
+    "region": "Americas",
+    "lat": 18.25,
+    "lng": -63.16666666
+  },
+  {
+    "code": "ALA",
+    "name": "\u00c5land Islands",
+    "region": "Europe",
+    "lat": 60.116667,
+    "lng": 19.9
+  },
+  {
+    "code": "ALB",
+    "name": "Albania",
+    "region": "Europe",
+    "lat": 41.0,
+    "lng": 20.0
+  },
+  {
+    "code": "AND",
+    "name": "Andorra",
+    "region": "Europe",
+    "lat": 42.5,
+    "lng": 1.5
+  },
+  {
+    "code": "ARE",
+    "name": "United Arab Emirates",
+    "region": "Asia",
+    "lat": 24.0,
+    "lng": 54.0
+  },
+  {
+    "code": "ARG",
+    "name": "Argentina",
+    "region": "Americas",
+    "lat": -34.0,
+    "lng": -64.0
+  },
+  {
+    "code": "ARM",
+    "name": "Armenia",
+    "region": "Asia",
+    "lat": 40.0,
+    "lng": 45.0
+  },
+  {
+    "code": "ASM",
+    "name": "American Samoa",
+    "region": "Oceania",
+    "lat": -14.33333333,
+    "lng": -170.0
+  },
+  {
+    "code": "ATA",
+    "name": "Antarctica",
+    "region": "Antarctic",
+    "lat": -90.0,
+    "lng": 0.0
+  },
+  {
+    "code": "ATF",
+    "name": "French Southern and Antarctic Lands",
+    "region": "Antarctic",
+    "lat": -49.25,
+    "lng": 69.167
+  },
+  {
+    "code": "ATG",
+    "name": "Antigua and Barbuda",
+    "region": "Americas",
+    "lat": 17.05,
+    "lng": -61.8
+  },
+  {
+    "code": "AUS",
+    "name": "Australia",
+    "region": "Oceania",
+    "lat": -27.0,
+    "lng": 133.0
+  },
+  {
+    "code": "AUT",
+    "name": "Austria",
+    "region": "Europe",
+    "lat": 47.33333333,
+    "lng": 13.33333333
+  },
+  {
+    "code": "AZE",
+    "name": "Azerbaijan",
+    "region": "Asia",
+    "lat": 40.5,
+    "lng": 47.5
+  },
+  {
+    "code": "BDI",
+    "name": "Burundi",
+    "region": "Africa",
+    "lat": -3.5,
+    "lng": 30.0
+  },
+  {
+    "code": "BEL",
+    "name": "Belgium",
+    "region": "Europe",
+    "lat": 50.83333333,
+    "lng": 4.0
+  },
+  {
+    "code": "BEN",
+    "name": "Benin",
+    "region": "Africa",
+    "lat": 9.5,
+    "lng": 2.25
+  },
+  {
+    "code": "BES",
+    "name": "Caribbean Netherlands",
+    "region": "Americas",
+    "lat": 12.18,
+    "lng": -68.25
+  },
+  {
+    "code": "BFA",
+    "name": "Burkina Faso",
+    "region": "Africa",
+    "lat": 13.0,
+    "lng": -2.0
+  },
+  {
+    "code": "BGD",
+    "name": "Bangladesh",
+    "region": "Asia",
+    "lat": 24.0,
+    "lng": 90.0
+  },
+  {
+    "code": "BGR",
+    "name": "Bulgaria",
+    "region": "Europe",
+    "lat": 43.0,
+    "lng": 25.0
+  },
+  {
+    "code": "BHR",
+    "name": "Bahrain",
+    "region": "Asia",
+    "lat": 26.0,
+    "lng": 50.55
+  },
+  {
+    "code": "BHS",
+    "name": "Bahamas",
+    "region": "Americas",
+    "lat": 24.25,
+    "lng": -76.0
+  },
+  {
+    "code": "BIH",
+    "name": "Bosnia and Herzegovina",
+    "region": "Europe",
+    "lat": 44.0,
+    "lng": 18.0
+  },
+  {
+    "code": "BLM",
+    "name": "Saint Barth\u00e9lemy",
+    "region": "Americas",
+    "lat": 17.9,
+    "lng": -62.85
+  },
+  {
+    "code": "BLR",
+    "name": "Belarus",
+    "region": "Europe",
+    "lat": 53.0,
+    "lng": 28.0
+  },
+  {
+    "code": "BLZ",
+    "name": "Belize",
+    "region": "Americas",
+    "lat": 17.25,
+    "lng": -88.75
+  },
+  {
+    "code": "BMU",
+    "name": "Bermuda",
+    "region": "Americas",
+    "lat": 32.33333333,
+    "lng": -64.75
+  },
+  {
+    "code": "BOL",
+    "name": "Bolivia",
+    "region": "Americas",
+    "lat": -17.0,
+    "lng": -65.0
+  },
+  {
+    "code": "BRA",
+    "name": "Brazil",
+    "region": "Americas",
+    "lat": -10.0,
+    "lng": -55.0
+  },
+  {
+    "code": "BRB",
+    "name": "Barbados",
+    "region": "Americas",
+    "lat": 13.16666666,
+    "lng": -59.53333333
+  },
+  {
+    "code": "BRN",
+    "name": "Brunei",
+    "region": "Asia",
+    "lat": 4.5,
+    "lng": 114.66666666
+  },
+  {
+    "code": "BTN",
+    "name": "Bhutan",
+    "region": "Asia",
+    "lat": 27.5,
+    "lng": 90.5
+  },
+  {
+    "code": "BVT",
+    "name": "Bouvet Island",
+    "region": "Antarctic",
+    "lat": -54.43333333,
+    "lng": 3.4
+  },
+  {
+    "code": "BWA",
+    "name": "Botswana",
+    "region": "Africa",
+    "lat": -22.0,
+    "lng": 24.0
+  },
+  {
+    "code": "CAF",
+    "name": "Central African Republic",
+    "region": "Africa",
+    "lat": 7.0,
+    "lng": 21.0
+  },
+  {
+    "code": "CAN",
+    "name": "Canada",
+    "region": "Americas",
+    "lat": 60.0,
+    "lng": -95.0
+  },
+  {
+    "code": "CCK",
+    "name": "Cocos (Keeling) Islands",
+    "region": "Oceania",
+    "lat": -12.16666666,
+    "lng": 96.83333333
+  },
+  {
+    "code": "CHE",
+    "name": "Switzerland",
+    "region": "Europe",
+    "lat": 47.0,
+    "lng": 8.0
+  },
+  {
+    "code": "CHL",
+    "name": "Chile",
+    "region": "Americas",
+    "lat": -30.0,
+    "lng": -71.0
+  },
+  {
+    "code": "CHN",
+    "name": "China",
+    "region": "Asia",
+    "lat": 35.0,
+    "lng": 105.0
+  },
+  {
+    "code": "CIV",
+    "name": "Ivory Coast",
+    "region": "Africa",
+    "lat": 8.0,
+    "lng": -5.0
+  },
+  {
+    "code": "CMR",
+    "name": "Cameroon",
+    "region": "Africa",
+    "lat": 6.0,
+    "lng": 12.0
+  },
+  {
+    "code": "COD",
+    "name": "DR Congo",
+    "region": "Africa",
+    "lat": 0.0,
+    "lng": 25.0
+  },
+  {
+    "code": "COG",
+    "name": "Congo",
+    "region": "Africa",
+    "lat": -1.0,
+    "lng": 15.0
+  },
+  {
+    "code": "COK",
+    "name": "Cook Islands",
+    "region": "Oceania",
+    "lat": -21.23333333,
+    "lng": -159.76666666
+  },
+  {
+    "code": "COL",
+    "name": "Colombia",
+    "region": "Americas",
+    "lat": 4.0,
+    "lng": -72.0
+  },
+  {
+    "code": "COM",
+    "name": "Comoros",
+    "region": "Africa",
+    "lat": -12.16666666,
+    "lng": 44.25
+  },
+  {
+    "code": "CPV",
+    "name": "Cape Verde",
+    "region": "Africa",
+    "lat": 16.0,
+    "lng": -24.0
+  },
+  {
+    "code": "CRI",
+    "name": "Costa Rica",
+    "region": "Americas",
+    "lat": 10.0,
+    "lng": -84.0
+  },
+  {
+    "code": "CUB",
+    "name": "Cuba",
+    "region": "Americas",
+    "lat": 21.5,
+    "lng": -80.0
+  },
+  {
+    "code": "CUW",
+    "name": "Cura\u00e7ao",
+    "region": "Americas",
+    "lat": 12.116667,
+    "lng": -68.933333
+  },
+  {
+    "code": "CXR",
+    "name": "Christmas Island",
+    "region": "Oceania",
+    "lat": -10.5,
+    "lng": 105.66666666
+  },
+  {
+    "code": "CYM",
+    "name": "Cayman Islands",
+    "region": "Americas",
+    "lat": 19.5,
+    "lng": -80.5
+  },
+  {
+    "code": "CYP",
+    "name": "Cyprus",
+    "region": "Europe",
+    "lat": 35.0,
+    "lng": 33.0
+  },
+  {
+    "code": "CZE",
+    "name": "Czechia",
+    "region": "Europe",
+    "lat": 49.75,
+    "lng": 15.5
+  },
+  {
+    "code": "DEU",
+    "name": "Germany",
+    "region": "Europe",
+    "lat": 51.0,
+    "lng": 9.0
+  },
+  {
+    "code": "DJI",
+    "name": "Djibouti",
+    "region": "Africa",
+    "lat": 11.5,
+    "lng": 43.0
+  },
+  {
+    "code": "DMA",
+    "name": "Dominica",
+    "region": "Americas",
+    "lat": 15.41666666,
+    "lng": -61.33333333
+  },
+  {
+    "code": "DNK",
+    "name": "Denmark",
+    "region": "Europe",
+    "lat": 56.0,
+    "lng": 10.0
+  },
+  {
+    "code": "DOM",
+    "name": "Dominican Republic",
+    "region": "Americas",
+    "lat": 19.0,
+    "lng": -70.66666666
+  },
+  {
+    "code": "DZA",
+    "name": "Algeria",
+    "region": "Africa",
+    "lat": 28.0,
+    "lng": 3.0
+  },
+  {
+    "code": "ECU",
+    "name": "Ecuador",
+    "region": "Americas",
+    "lat": -2.0,
+    "lng": -77.5
+  },
+  {
+    "code": "EGY",
+    "name": "Egypt",
+    "region": "Africa",
+    "lat": 27.0,
+    "lng": 30.0
+  },
+  {
+    "code": "ERI",
+    "name": "Eritrea",
+    "region": "Africa",
+    "lat": 15.0,
+    "lng": 39.0
+  },
+  {
+    "code": "ESH",
+    "name": "Western Sahara",
+    "region": "Africa",
+    "lat": 24.5,
+    "lng": -13.0
+  },
+  {
+    "code": "ESP",
+    "name": "Spain",
+    "region": "Europe",
+    "lat": 40.0,
+    "lng": -4.0
+  },
+  {
+    "code": "EST",
+    "name": "Estonia",
+    "region": "Europe",
+    "lat": 59.0,
+    "lng": 26.0
+  },
+  {
+    "code": "ETH",
+    "name": "Ethiopia",
+    "region": "Africa",
+    "lat": 8.0,
+    "lng": 38.0
+  },
+  {
+    "code": "FIN",
+    "name": "Finland",
+    "region": "Europe",
+    "lat": 64.0,
+    "lng": 26.0
+  },
+  {
+    "code": "FJI",
+    "name": "Fiji",
+    "region": "Oceania",
+    "lat": -18.0,
+    "lng": 175.0
+  },
+  {
+    "code": "FLK",
+    "name": "Falkland Islands",
+    "region": "Americas",
+    "lat": -51.75,
+    "lng": -59.0
+  },
+  {
+    "code": "FRA",
+    "name": "France",
+    "region": "Europe",
+    "lat": 46.0,
+    "lng": 2.0
+  },
+  {
+    "code": "FRO",
+    "name": "Faroe Islands",
+    "region": "Europe",
+    "lat": 62.0,
+    "lng": -7.0
+  },
+  {
+    "code": "FSM",
+    "name": "Micronesia",
+    "region": "Oceania",
+    "lat": 6.91666666,
+    "lng": 158.25
+  },
+  {
+    "code": "GAB",
+    "name": "Gabon",
+    "region": "Africa",
+    "lat": -1.0,
+    "lng": 11.75
+  },
+  {
+    "code": "GBR",
+    "name": "United Kingdom",
+    "region": "Europe",
+    "lat": 54.0,
+    "lng": -2.0
+  },
+  {
+    "code": "GEO",
+    "name": "Georgia",
+    "region": "Asia",
+    "lat": 42.0,
+    "lng": 43.5
+  },
+  {
+    "code": "GGY",
+    "name": "Guernsey",
+    "region": "Europe",
+    "lat": 49.46666666,
+    "lng": -2.58333333
+  },
+  {
+    "code": "GHA",
+    "name": "Ghana",
+    "region": "Africa",
+    "lat": 8.0,
+    "lng": -2.0
+  },
+  {
+    "code": "GIB",
+    "name": "Gibraltar",
+    "region": "Europe",
+    "lat": 36.13333333,
+    "lng": -5.35
+  },
+  {
+    "code": "GIN",
+    "name": "Guinea",
+    "region": "Africa",
+    "lat": 11.0,
+    "lng": -10.0
+  },
+  {
+    "code": "GLP",
+    "name": "Guadeloupe",
+    "region": "Americas",
+    "lat": 16.25,
+    "lng": -61.583333
+  },
+  {
+    "code": "GMB",
+    "name": "Gambia",
+    "region": "Africa",
+    "lat": 13.46666666,
+    "lng": -16.56666666
+  },
+  {
+    "code": "GNB",
+    "name": "Guinea-Bissau",
+    "region": "Africa",
+    "lat": 12.0,
+    "lng": -15.0
+  },
+  {
+    "code": "GNQ",
+    "name": "Equatorial Guinea",
+    "region": "Africa",
+    "lat": 2.0,
+    "lng": 10.0
+  },
+  {
+    "code": "GRC",
+    "name": "Greece",
+    "region": "Europe",
+    "lat": 39.0,
+    "lng": 22.0
+  },
+  {
+    "code": "GRD",
+    "name": "Grenada",
+    "region": "Americas",
+    "lat": 12.11666666,
+    "lng": -61.66666666
+  },
+  {
+    "code": "GRL",
+    "name": "Greenland",
+    "region": "Americas",
+    "lat": 72.0,
+    "lng": -40.0
+  },
+  {
+    "code": "GTM",
+    "name": "Guatemala",
+    "region": "Americas",
+    "lat": 15.5,
+    "lng": -90.25
+  },
+  {
+    "code": "GUF",
+    "name": "French Guiana",
+    "region": "Americas",
+    "lat": 4.0,
+    "lng": -53.0
+  },
+  {
+    "code": "GUM",
+    "name": "Guam",
+    "region": "Oceania",
+    "lat": 13.46666666,
+    "lng": 144.78333333
+  },
+  {
+    "code": "GUY",
+    "name": "Guyana",
+    "region": "Americas",
+    "lat": 5.0,
+    "lng": -59.0
+  },
+  {
+    "code": "HKG",
+    "name": "Hong Kong",
+    "region": "Asia",
+    "lat": 22.267,
+    "lng": 114.188
+  },
+  {
+    "code": "HMD",
+    "name": "Heard Island and McDonald Islands",
+    "region": "Antarctic",
+    "lat": -53.1,
+    "lng": 73.5
+  },
+  {
+    "code": "HND",
+    "name": "Honduras",
+    "region": "Americas",
+    "lat": 15.0,
+    "lng": -86.5
+  },
+  {
+    "code": "HRV",
+    "name": "Croatia",
+    "region": "Europe",
+    "lat": 45.16666666,
+    "lng": 15.5
+  },
+  {
+    "code": "HTI",
+    "name": "Haiti",
+    "region": "Americas",
+    "lat": 19.0,
+    "lng": -72.41666666
+  },
+  {
+    "code": "HUN",
+    "name": "Hungary",
+    "region": "Europe",
+    "lat": 47.0,
+    "lng": 20.0
+  },
+  {
+    "code": "IDN",
+    "name": "Indonesia",
+    "region": "Asia",
+    "lat": -5.0,
+    "lng": 120.0
+  },
+  {
+    "code": "IMN",
+    "name": "Isle of Man",
+    "region": "Europe",
+    "lat": 54.25,
+    "lng": -4.5
+  },
+  {
+    "code": "IND",
+    "name": "India",
+    "region": "Asia",
+    "lat": 20.0,
+    "lng": 77.0
+  },
+  {
+    "code": "IOT",
+    "name": "British Indian Ocean Territory",
+    "region": "Africa",
+    "lat": -6.0,
+    "lng": 71.5
+  },
+  {
+    "code": "IRL",
+    "name": "Ireland",
+    "region": "Europe",
+    "lat": 53.0,
+    "lng": -8.0
+  },
+  {
+    "code": "IRN",
+    "name": "Iran",
+    "region": "Asia",
+    "lat": 32.0,
+    "lng": 53.0
+  },
+  {
+    "code": "IRQ",
+    "name": "Iraq",
+    "region": "Asia",
+    "lat": 33.0,
+    "lng": 44.0
+  },
+  {
+    "code": "ISL",
+    "name": "Iceland",
+    "region": "Europe",
+    "lat": 65.0,
+    "lng": -18.0
+  },
+  {
+    "code": "ISR",
+    "name": "Israel",
+    "region": "Asia",
+    "lat": 31.47,
+    "lng": 35.13
+  },
+  {
+    "code": "ITA",
+    "name": "Italy",
+    "region": "Europe",
+    "lat": 42.83333333,
+    "lng": 12.83333333
+  },
+  {
+    "code": "JAM",
+    "name": "Jamaica",
+    "region": "Americas",
+    "lat": 18.25,
+    "lng": -77.5
+  },
+  {
+    "code": "JEY",
+    "name": "Jersey",
+    "region": "Europe",
+    "lat": 49.25,
+    "lng": -2.16666666
+  },
+  {
+    "code": "JOR",
+    "name": "Jordan",
+    "region": "Asia",
+    "lat": 31.0,
+    "lng": 36.0
+  },
+  {
+    "code": "JPN",
+    "name": "Japan",
+    "region": "Asia",
+    "lat": 36.0,
+    "lng": 138.0
+  },
+  {
+    "code": "KAZ",
+    "name": "Kazakhstan",
+    "region": "Asia",
+    "lat": 48.0,
+    "lng": 68.0
+  },
+  {
+    "code": "KEN",
+    "name": "Kenya",
+    "region": "Africa",
+    "lat": 1.0,
+    "lng": 38.0
+  },
+  {
+    "code": "KGZ",
+    "name": "Kyrgyzstan",
+    "region": "Asia",
+    "lat": 41.0,
+    "lng": 75.0
+  },
+  {
+    "code": "KHM",
+    "name": "Cambodia",
+    "region": "Asia",
+    "lat": 13.0,
+    "lng": 105.0
+  },
+  {
+    "code": "KIR",
+    "name": "Kiribati",
+    "region": "Oceania",
+    "lat": 1.41666666,
+    "lng": 173.0
+  },
+  {
+    "code": "KNA",
+    "name": "Saint Kitts and Nevis",
+    "region": "Americas",
+    "lat": 17.33333333,
+    "lng": -62.75
+  },
+  {
+    "code": "KOR",
+    "name": "South Korea",
+    "region": "Asia",
+    "lat": 37.0,
+    "lng": 127.5
+  },
+  {
+    "code": "KWT",
+    "name": "Kuwait",
+    "region": "Asia",
+    "lat": 29.5,
+    "lng": 47.75
+  },
+  {
+    "code": "LAO",
+    "name": "Laos",
+    "region": "Asia",
+    "lat": 18.0,
+    "lng": 105.0
+  },
+  {
+    "code": "LBN",
+    "name": "Lebanon",
+    "region": "Asia",
+    "lat": 33.83333333,
+    "lng": 35.83333333
+  },
+  {
+    "code": "LBR",
+    "name": "Liberia",
+    "region": "Africa",
+    "lat": 6.5,
+    "lng": -9.5
+  },
+  {
+    "code": "LBY",
+    "name": "Libya",
+    "region": "Africa",
+    "lat": 25.0,
+    "lng": 17.0
+  },
+  {
+    "code": "LCA",
+    "name": "Saint Lucia",
+    "region": "Americas",
+    "lat": 13.88333333,
+    "lng": -60.96666666
+  },
+  {
+    "code": "LIE",
+    "name": "Liechtenstein",
+    "region": "Europe",
+    "lat": 47.26666666,
+    "lng": 9.53333333
+  },
+  {
+    "code": "LKA",
+    "name": "Sri Lanka",
+    "region": "Asia",
+    "lat": 7.0,
+    "lng": 81.0
+  },
+  {
+    "code": "LSO",
+    "name": "Lesotho",
+    "region": "Africa",
+    "lat": -29.5,
+    "lng": 28.5
+  },
+  {
+    "code": "LTU",
+    "name": "Lithuania",
+    "region": "Europe",
+    "lat": 56.0,
+    "lng": 24.0
+  },
+  {
+    "code": "LUX",
+    "name": "Luxembourg",
+    "region": "Europe",
+    "lat": 49.75,
+    "lng": 6.16666666
+  },
+  {
+    "code": "LVA",
+    "name": "Latvia",
+    "region": "Europe",
+    "lat": 57.0,
+    "lng": 25.0
+  },
+  {
+    "code": "MAC",
+    "name": "Macau",
+    "region": "Asia",
+    "lat": 22.16666666,
+    "lng": 113.55
+  },
+  {
+    "code": "MAF",
+    "name": "Saint Martin",
+    "region": "Americas",
+    "lat": 18.08333333,
+    "lng": -63.95
+  },
+  {
+    "code": "MAR",
+    "name": "Morocco",
+    "region": "Africa",
+    "lat": 32.0,
+    "lng": -5.0
+  },
+  {
+    "code": "MCO",
+    "name": "Monaco",
+    "region": "Europe",
+    "lat": 43.73333333,
+    "lng": 7.4
+  },
+  {
+    "code": "MDA",
+    "name": "Moldova",
+    "region": "Europe",
+    "lat": 47.0,
+    "lng": 29.0
+  },
+  {
+    "code": "MDG",
+    "name": "Madagascar",
+    "region": "Africa",
+    "lat": -20.0,
+    "lng": 47.0
+  },
+  {
+    "code": "MDV",
+    "name": "Maldives",
+    "region": "Asia",
+    "lat": 3.25,
+    "lng": 73.0
+  },
+  {
+    "code": "MEX",
+    "name": "Mexico",
+    "region": "Americas",
+    "lat": 23.0,
+    "lng": -102.0
+  },
+  {
+    "code": "MHL",
+    "name": "Marshall Islands",
+    "region": "Oceania",
+    "lat": 9.0,
+    "lng": 168.0
+  },
+  {
+    "code": "MKD",
+    "name": "North Macedonia",
+    "region": "Europe",
+    "lat": 41.83333333,
+    "lng": 22.0
+  },
+  {
+    "code": "MLI",
+    "name": "Mali",
+    "region": "Africa",
+    "lat": 17.0,
+    "lng": -4.0
+  },
+  {
+    "code": "MLT",
+    "name": "Malta",
+    "region": "Europe",
+    "lat": 35.83333333,
+    "lng": 14.58333333
+  },
+  {
+    "code": "MMR",
+    "name": "Myanmar",
+    "region": "Asia",
+    "lat": 22.0,
+    "lng": 98.0
+  },
+  {
+    "code": "MNE",
+    "name": "Montenegro",
+    "region": "Europe",
+    "lat": 42.5,
+    "lng": 19.3
+  },
+  {
+    "code": "MNG",
+    "name": "Mongolia",
+    "region": "Asia",
+    "lat": 46.0,
+    "lng": 105.0
+  },
+  {
+    "code": "MNP",
+    "name": "Northern Mariana Islands",
+    "region": "Oceania",
+    "lat": 15.2,
+    "lng": 145.75
+  },
+  {
+    "code": "MOZ",
+    "name": "Mozambique",
+    "region": "Africa",
+    "lat": -18.25,
+    "lng": 35.0
+  },
+  {
+    "code": "MRT",
+    "name": "Mauritania",
+    "region": "Africa",
+    "lat": 20.0,
+    "lng": -12.0
+  },
+  {
+    "code": "MSR",
+    "name": "Montserrat",
+    "region": "Americas",
+    "lat": 16.75,
+    "lng": -62.2
+  },
+  {
+    "code": "MTQ",
+    "name": "Martinique",
+    "region": "Americas",
+    "lat": 14.666667,
+    "lng": -61.0
+  },
+  {
+    "code": "MUS",
+    "name": "Mauritius",
+    "region": "Africa",
+    "lat": -20.28333333,
+    "lng": 57.55
+  },
+  {
+    "code": "MWI",
+    "name": "Malawi",
+    "region": "Africa",
+    "lat": -13.5,
+    "lng": 34.0
+  },
+  {
+    "code": "MYS",
+    "name": "Malaysia",
+    "region": "Asia",
+    "lat": 2.5,
+    "lng": 112.5
+  },
+  {
+    "code": "MYT",
+    "name": "Mayotte",
+    "region": "Africa",
+    "lat": -12.83333333,
+    "lng": 45.16666666
+  },
+  {
+    "code": "NAM",
+    "name": "Namibia",
+    "region": "Africa",
+    "lat": -22.0,
+    "lng": 17.0
+  },
+  {
+    "code": "NCL",
+    "name": "New Caledonia",
+    "region": "Oceania",
+    "lat": -21.5,
+    "lng": 165.5
+  },
+  {
+    "code": "NER",
+    "name": "Niger",
+    "region": "Africa",
+    "lat": 16.0,
+    "lng": 8.0
+  },
+  {
+    "code": "NFK",
+    "name": "Norfolk Island",
+    "region": "Oceania",
+    "lat": -29.03333333,
+    "lng": 167.95
+  },
+  {
+    "code": "NGA",
+    "name": "Nigeria",
+    "region": "Africa",
+    "lat": 10.0,
+    "lng": 8.0
+  },
+  {
+    "code": "NIC",
+    "name": "Nicaragua",
+    "region": "Americas",
+    "lat": 13.0,
+    "lng": -85.0
+  },
+  {
+    "code": "NIU",
+    "name": "Niue",
+    "region": "Oceania",
+    "lat": -19.03333333,
+    "lng": -169.86666666
+  },
+  {
+    "code": "NLD",
+    "name": "Netherlands",
+    "region": "Europe",
+    "lat": 52.5,
+    "lng": 5.75
+  },
+  {
+    "code": "NOR",
+    "name": "Norway",
+    "region": "Europe",
+    "lat": 62.0,
+    "lng": 10.0
+  },
+  {
+    "code": "NPL",
+    "name": "Nepal",
+    "region": "Asia",
+    "lat": 28.0,
+    "lng": 84.0
+  },
+  {
+    "code": "NRU",
+    "name": "Nauru",
+    "region": "Oceania",
+    "lat": -0.53333333,
+    "lng": 166.91666666
+  },
+  {
+    "code": "NZL",
+    "name": "New Zealand",
+    "region": "Oceania",
+    "lat": -41.0,
+    "lng": 174.0
+  },
+  {
+    "code": "OMN",
+    "name": "Oman",
+    "region": "Asia",
+    "lat": 21.0,
+    "lng": 57.0
+  },
+  {
+    "code": "PAK",
+    "name": "Pakistan",
+    "region": "Asia",
+    "lat": 30.0,
+    "lng": 70.0
+  },
+  {
+    "code": "PAN",
+    "name": "Panama",
+    "region": "Americas",
+    "lat": 9.0,
+    "lng": -80.0
+  },
+  {
+    "code": "PCN",
+    "name": "Pitcairn Islands",
+    "region": "Oceania",
+    "lat": -25.06666666,
+    "lng": -130.1
+  },
+  {
+    "code": "PER",
+    "name": "Peru",
+    "region": "Americas",
+    "lat": -10.0,
+    "lng": -76.0
+  },
+  {
+    "code": "PHL",
+    "name": "Philippines",
+    "region": "Asia",
+    "lat": 13.0,
+    "lng": 122.0
+  },
+  {
+    "code": "PLW",
+    "name": "Palau",
+    "region": "Oceania",
+    "lat": 7.5,
+    "lng": 134.5
+  },
+  {
+    "code": "PNG",
+    "name": "Papua New Guinea",
+    "region": "Oceania",
+    "lat": -6.0,
+    "lng": 147.0
+  },
+  {
+    "code": "POL",
+    "name": "Poland",
+    "region": "Europe",
+    "lat": 52.0,
+    "lng": 20.0
+  },
+  {
+    "code": "PRI",
+    "name": "Puerto Rico",
+    "region": "Americas",
+    "lat": 18.25,
+    "lng": -66.5
+  },
+  {
+    "code": "PRK",
+    "name": "North Korea",
+    "region": "Asia",
+    "lat": 40.0,
+    "lng": 127.0
+  },
+  {
+    "code": "PRT",
+    "name": "Portugal",
+    "region": "Europe",
+    "lat": 39.5,
+    "lng": -8.0
+  },
+  {
+    "code": "PRY",
+    "name": "Paraguay",
+    "region": "Americas",
+    "lat": -23.0,
+    "lng": -58.0
+  },
+  {
+    "code": "PSE",
+    "name": "Palestine",
+    "region": "Asia",
+    "lat": 31.9,
+    "lng": 35.2
+  },
+  {
+    "code": "PYF",
+    "name": "French Polynesia",
+    "region": "Oceania",
+    "lat": -15.0,
+    "lng": -140.0
+  },
+  {
+    "code": "QAT",
+    "name": "Qatar",
+    "region": "Asia",
+    "lat": 25.5,
+    "lng": 51.25
+  },
+  {
+    "code": "REU",
+    "name": "R\u00e9union",
+    "region": "Africa",
+    "lat": -21.15,
+    "lng": 55.5
+  },
+  {
+    "code": "ROU",
+    "name": "Romania",
+    "region": "Europe",
+    "lat": 46.0,
+    "lng": 25.0
+  },
+  {
+    "code": "RUS",
+    "name": "Russia",
+    "region": "Europe",
+    "lat": 60.0,
+    "lng": 100.0
+  },
+  {
+    "code": "RWA",
+    "name": "Rwanda",
+    "region": "Africa",
+    "lat": -2.0,
+    "lng": 30.0
+  },
+  {
+    "code": "SAU",
+    "name": "Saudi Arabia",
+    "region": "Asia",
+    "lat": 25.0,
+    "lng": 45.0
+  },
+  {
+    "code": "SDN",
+    "name": "Sudan",
+    "region": "Africa",
+    "lat": 15.0,
+    "lng": 30.0
+  },
+  {
+    "code": "SEN",
+    "name": "Senegal",
+    "region": "Africa",
+    "lat": 14.0,
+    "lng": -14.0
+  },
+  {
+    "code": "SGP",
+    "name": "Singapore",
+    "region": "Asia",
+    "lat": 1.36666666,
+    "lng": 103.8
+  },
+  {
+    "code": "SGS",
+    "name": "South Georgia",
+    "region": "Antarctic",
+    "lat": -54.5,
+    "lng": -37.0
+  },
+  {
+    "code": "SHN",
+    "name": "Saint Helena, Ascension and Tristan da Cunha",
+    "region": "Africa",
+    "lat": -15.95,
+    "lng": -5.72
+  },
+  {
+    "code": "SJM",
+    "name": "Svalbard and Jan Mayen",
+    "region": "Europe",
+    "lat": 78.0,
+    "lng": 20.0
+  },
+  {
+    "code": "SLB",
+    "name": "Solomon Islands",
+    "region": "Oceania",
+    "lat": -8.0,
+    "lng": 159.0
+  },
+  {
+    "code": "SLE",
+    "name": "Sierra Leone",
+    "region": "Africa",
+    "lat": 8.5,
+    "lng": -11.5
+  },
+  {
+    "code": "SLV",
+    "name": "El Salvador",
+    "region": "Americas",
+    "lat": 13.83333333,
+    "lng": -88.91666666
+  },
+  {
+    "code": "SMR",
+    "name": "San Marino",
+    "region": "Europe",
+    "lat": 43.76666666,
+    "lng": 12.41666666
+  },
+  {
+    "code": "SOM",
+    "name": "Somalia",
+    "region": "Africa",
+    "lat": 10.0,
+    "lng": 49.0
+  },
+  {
+    "code": "SPM",
+    "name": "Saint Pierre and Miquelon",
+    "region": "Americas",
+    "lat": 46.83333333,
+    "lng": -56.33333333
+  },
+  {
+    "code": "SRB",
+    "name": "Serbia",
+    "region": "Europe",
+    "lat": 44.0,
+    "lng": 21.0
+  },
+  {
+    "code": "SSD",
+    "name": "South Sudan",
+    "region": "Africa",
+    "lat": 7.0,
+    "lng": 30.0
+  },
+  {
+    "code": "STP",
+    "name": "S\u00e3o Tom\u00e9 and Pr\u00edncipe",
+    "region": "Africa",
+    "lat": 1.0,
+    "lng": 7.0
+  },
+  {
+    "code": "SUR",
+    "name": "Suriname",
+    "region": "Americas",
+    "lat": 4.0,
+    "lng": -56.0
+  },
+  {
+    "code": "SVK",
+    "name": "Slovakia",
+    "region": "Europe",
+    "lat": 48.66666666,
+    "lng": 19.5
+  },
+  {
+    "code": "SVN",
+    "name": "Slovenia",
+    "region": "Europe",
+    "lat": 46.11666666,
+    "lng": 14.81666666
+  },
+  {
+    "code": "SWE",
+    "name": "Sweden",
+    "region": "Europe",
+    "lat": 62.0,
+    "lng": 15.0
+  },
+  {
+    "code": "SWZ",
+    "name": "Eswatini",
+    "region": "Africa",
+    "lat": -26.5,
+    "lng": 31.5
+  },
+  {
+    "code": "SXM",
+    "name": "Sint Maarten",
+    "region": "Americas",
+    "lat": 18.033333,
+    "lng": -63.05
+  },
+  {
+    "code": "SYC",
+    "name": "Seychelles",
+    "region": "Africa",
+    "lat": -4.58333333,
+    "lng": 55.66666666
+  },
+  {
+    "code": "SYR",
+    "name": "Syria",
+    "region": "Asia",
+    "lat": 35.0,
+    "lng": 38.0
+  },
+  {
+    "code": "TCA",
+    "name": "Turks and Caicos Islands",
+    "region": "Americas",
+    "lat": 21.75,
+    "lng": -71.58333333
+  },
+  {
+    "code": "TCD",
+    "name": "Chad",
+    "region": "Africa",
+    "lat": 15.0,
+    "lng": 19.0
+  },
+  {
+    "code": "TGO",
+    "name": "Togo",
+    "region": "Africa",
+    "lat": 8.0,
+    "lng": 1.16666666
+  },
+  {
+    "code": "THA",
+    "name": "Thailand",
+    "region": "Asia",
+    "lat": 15.0,
+    "lng": 100.0
+  },
+  {
+    "code": "TJK",
+    "name": "Tajikistan",
+    "region": "Asia",
+    "lat": 39.0,
+    "lng": 71.0
+  },
+  {
+    "code": "TKL",
+    "name": "Tokelau",
+    "region": "Oceania",
+    "lat": -9.0,
+    "lng": -172.0
+  },
+  {
+    "code": "TKM",
+    "name": "Turkmenistan",
+    "region": "Asia",
+    "lat": 40.0,
+    "lng": 60.0
+  },
+  {
+    "code": "TLS",
+    "name": "Timor-Leste",
+    "region": "Asia",
+    "lat": -8.83333333,
+    "lng": 125.91666666
+  },
+  {
+    "code": "TON",
+    "name": "Tonga",
+    "region": "Oceania",
+    "lat": -20.0,
+    "lng": -175.0
+  },
+  {
+    "code": "TTO",
+    "name": "Trinidad and Tobago",
+    "region": "Americas",
+    "lat": 11.0,
+    "lng": -61.0
+  },
+  {
+    "code": "TUN",
+    "name": "Tunisia",
+    "region": "Africa",
+    "lat": 34.0,
+    "lng": 9.0
+  },
+  {
+    "code": "TUR",
+    "name": "T\u00fcrkiye",
+    "region": "Asia",
+    "lat": 39.0,
+    "lng": 35.0
+  },
+  {
+    "code": "TUV",
+    "name": "Tuvalu",
+    "region": "Oceania",
+    "lat": -8.0,
+    "lng": 178.0
+  },
+  {
+    "code": "TWN",
+    "name": "Taiwan",
+    "region": "Asia",
+    "lat": 23.5,
+    "lng": 121.0
+  },
+  {
+    "code": "TZA",
+    "name": "Tanzania",
+    "region": "Africa",
+    "lat": -6.0,
+    "lng": 35.0
+  },
+  {
+    "code": "UGA",
+    "name": "Uganda",
+    "region": "Africa",
+    "lat": 1.0,
+    "lng": 32.0
+  },
+  {
+    "code": "UKR",
+    "name": "Ukraine",
+    "region": "Europe",
+    "lat": 49.0,
+    "lng": 32.0
+  },
+  {
+    "code": "UMI",
+    "name": "United States Minor Outlying Islands",
+    "region": "Americas",
+    "lat": 19.3,
+    "lng": 166.633333
+  },
+  {
+    "code": "UNK",
+    "name": "Kosovo",
+    "region": "Europe",
+    "lat": 42.666667,
+    "lng": 21.166667
+  },
+  {
+    "code": "URY",
+    "name": "Uruguay",
+    "region": "Americas",
+    "lat": -33.0,
+    "lng": -56.0
+  },
+  {
+    "code": "USA",
+    "name": "United States",
+    "region": "Americas",
+    "lat": 38.0,
+    "lng": -97.0
+  },
+  {
+    "code": "UZB",
+    "name": "Uzbekistan",
+    "region": "Asia",
+    "lat": 41.0,
+    "lng": 64.0
+  },
+  {
+    "code": "VAT",
+    "name": "Vatican City",
+    "region": "Europe",
+    "lat": 41.9,
+    "lng": 12.45
+  },
+  {
+    "code": "VCT",
+    "name": "Saint Vincent and the Grenadines",
+    "region": "Americas",
+    "lat": 13.25,
+    "lng": -61.2
+  },
+  {
+    "code": "VEN",
+    "name": "Venezuela",
+    "region": "Americas",
+    "lat": 8.0,
+    "lng": -66.0
+  },
+  {
+    "code": "VGB",
+    "name": "British Virgin Islands",
+    "region": "Americas",
+    "lat": 18.431383,
+    "lng": -64.62305
+  },
+  {
+    "code": "VIR",
+    "name": "United States Virgin Islands",
+    "region": "Americas",
+    "lat": 18.35,
+    "lng": -64.933333
+  },
+  {
+    "code": "VNM",
+    "name": "Vietnam",
+    "region": "Asia",
+    "lat": 16.16666666,
+    "lng": 107.83333333
+  },
+  {
+    "code": "VUT",
+    "name": "Vanuatu",
+    "region": "Oceania",
+    "lat": -16.0,
+    "lng": 167.0
+  },
+  {
+    "code": "WLF",
+    "name": "Wallis and Futuna",
+    "region": "Oceania",
+    "lat": -13.3,
+    "lng": -176.2
+  },
+  {
+    "code": "WSM",
+    "name": "Samoa",
+    "region": "Oceania",
+    "lat": -13.58333333,
+    "lng": -172.33333333
+  },
+  {
+    "code": "XAB",
+    "name": "Abkhazia",
+    "region": "Asia",
+    "lat": 43.0,
+    "lng": 41.02
+  },
+  {
+    "code": "XNC",
+    "name": "Northern Cyprus",
+    "region": "Europe",
+    "lat": 35.25,
+    "lng": 33.5
+  },
+  {
+    "code": "XSO",
+    "name": "South Ossetia",
+    "region": "Asia",
+    "lat": 42.33,
+    "lng": 43.97
+  },
+  {
+    "code": "YEM",
+    "name": "Yemen",
+    "region": "Asia",
+    "lat": 15.0,
+    "lng": 48.0
+  },
+  {
+    "code": "ZAF",
+    "name": "South Africa",
+    "region": "Africa",
+    "lat": -29.0,
+    "lng": 24.0
+  },
+  {
+    "code": "ZMB",
+    "name": "Zambia",
+    "region": "Africa",
+    "lat": -15.0,
+    "lng": 30.0
+  },
+  {
+    "code": "ZWE",
+    "name": "Zimbabwe",
+    "region": "Africa",
+    "lat": -20.0,
+    "lng": 30.0
+  }
+]

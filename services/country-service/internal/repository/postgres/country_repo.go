@@ -30,12 +30,14 @@ func (r *countryRepository) Fetch(ctx context.Context, filter domain.CountryFilt
 	}
 
 	if filter.Query != "" {
-		query += fmt.Sprintf(" AND name ILIKE $%d", argId)
+		query += fmt.Sprintf(" AND (name ILIKE $%d OR $%d ILIKE '%%' || name || '%%')", argId, argId)
 		args = append(args, "%"+filter.Query+"%")
 		argId++
 	}
 
-	if filter.SortBy == "risk_desc" {
+	if filter.Query != "" {
+		query += " ORDER BY length(name) DESC, name ASC"
+	} else if filter.SortBy == "risk_desc" {
 		query += " ORDER BY risk_score DESC"
 	} else if filter.SortBy == "risk_asc" {
 		query += " ORDER BY risk_score ASC"

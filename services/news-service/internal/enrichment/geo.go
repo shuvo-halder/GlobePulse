@@ -3,7 +3,6 @@ package enrichment
 import (
 	"context"
 	"encoding/json"
-	"strings"
 
 	"github.com/global-news/news-service/internal/domain"
 )
@@ -52,25 +51,11 @@ func (e *GeoEnricher) Enrich(ctx context.Context, record domain.ExternalRecord, 
 		event.HasNoLocation = true
 	}
 
-	// 2. Country Resolution via Non-Authoritative Heuristic (Fallback)
-	// Higher-authority data must never be overwritten by lower-authority heuristics.
+	// 2. Country label from the place string. Never invent coordinates.
 	if event.Country == "" && event.LocationDetails != "" {
-		loc := strings.TrimSpace(event.LocationDetails)
-		var inferredCountry, isoCode string
-		if strings.HasSuffix(loc, "Japan") {
-			inferredCountry = "Japan"
-			isoCode = "JP"
-		} else if strings.HasSuffix(loc, "Philippines") {
-			inferredCountry = "Philippines"
-			isoCode = "PH"
-		} else if strings.HasSuffix(loc, "Indonesia") {
-			inferredCountry = "Indonesia"
-			isoCode = "ID"
-		}
-
-		if inferredCountry != "" {
-			event.Country = inferredCountry
-			geoMeta["iso_country_code"] = isoCode
+		if name, iso, ok := lookupCountrySuffix(event.LocationDetails); ok {
+			event.Country = name
+			geoMeta["iso_country_code"] = iso
 			geoMeta["country_source"] = "heuristic"
 		}
 	}

@@ -22,14 +22,16 @@ type User struct {
 }
 
 type Country struct {
-	CountryCode      string    `json:"country_code" db:"country_code"`
+	CountryCode      string    `json:"country_code" db:"code"`
 	Name             string    `json:"name" db:"name"`
 	Region           string    `json:"region" db:"region"`
 	Population       int64     `json:"population" db:"population"`
 	RiskScore        float64   `json:"risk_score" db:"risk_score"`
 	Sentiment        float64   `json:"sentiment" db:"sentiment"`
-	TrendingTopics   string    `json:"trending_topics" db:"trending_topics"`       // JSON representation
-	RelatedCountries string    `json:"related_countries" db:"related_countries"` // JSON representation
+	TrendingTopics   string    `json:"trending_topics" db:"trending_topics"`
+	RelatedCountries string    `json:"related_countries" db:"related_countries"`
+	Lat              float64   `json:"lat" db:"lat"`
+	Lng              float64   `json:"lng" db:"lng"`
 	CreatedAt        time.Time `json:"created_at" db:"created_at"`
 	UpdatedAt        time.Time `json:"updated_at" db:"updated_at"`
 }

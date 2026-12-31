@@ -59,7 +59,7 @@ func (r *analyticsRepository) GenerateHeatmap(ctx context.Context, date time.Tim
 		SELECT c.lat, c.lng, m.total_events as intensity
 		FROM country_metrics m
 		JOIN countries c ON m.country_code = c.code
-		WHERE m.date = $1
+		WHERE m.date = $1 AND c.lat IS NOT NULL AND c.lng IS NOT NULL
 	`
 	err := r.db.SelectContext(ctx, &heatmap, query, date.Format("2006-01-02"))
 	// Ignore err if countries table is in a different service database, we might need to handle it differently
