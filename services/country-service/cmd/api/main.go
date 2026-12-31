@@ -12,6 +12,7 @@ import (
 	"github.com/gin-gonic/gin"
 	"github.com/global-news/country-service/internal/config"
 	http_handler "github.com/global-news/country-service/internal/handler/http"
+	"github.com/global-news/country-service/internal/handler/http/middleware"
 	"github.com/global-news/country-service/internal/repository/postgres"
 	redis_repo "github.com/global-news/country-service/internal/repository/redis"
 	"github.com/global-news/country-service/internal/seed"
@@ -76,7 +77,7 @@ func main() {
 		c.JSON(http.StatusOK, gin.H{"status": "ok"})
 	})
 
-	http_handler.NewCountryHandler(router, countryService)
+	http_handler.NewCountryHandler(router, countryService, middleware.RequireSession(cfg.JWTSecret, cfg.RedisAddr, cfg.RedisPass))
 
 	srv := &http.Server{
 		Addr:    ":" + cfg.Port,

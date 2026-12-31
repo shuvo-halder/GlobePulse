@@ -4,7 +4,7 @@ import { Activity, ShieldAlert, Globe2, Radio, Search } from 'lucide-react';
 import { formatDistanceToNow } from 'date-fns';
 import { AreaChart, Area, ResponsiveContainer } from 'recharts';
 import type { NewsEvent } from './lib/data';
-import { loadAnalysis, loadCountry, loadGlobalMetrics, requestAnalysis, type AnalysisResult, type CountryMetric, type CountryProfile } from './lib/desk';
+import { currentToken, loadAnalysis, loadCountry, loadGlobalMetrics, login, logout, requestAnalysis, type AnalysisResult, type CountryMetric, type CountryProfile } from './lib/desk';
 import { loadThreats, type FeedState } from './lib/threats';
 
 export default function App() {
@@ -18,7 +18,11 @@ export default function App() {
   const [metrics, setMetrics] = useState<CountryMetric[]>([]);
   const [selectedEvent, setSelectedEvent] = useState<NewsEvent | null>(null);
   const [analysis, setAnalysis] = useState<AnalysisResult | null>(null);
-  const [analysisState, setAnalysisState] = useState<'idle' | 'queued' | 'pending' | 'ready' | 'offline'>('idle');
+  const [analysisState, setAnalysisState] = useState<'idle' | 'queued' | 'pending' | 'ready' | 'offline' | 'signin'>('idle');
+  const [token, setToken] = useState(() => currentToken());
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [authError, setAuthError] = useState('');
 
   useEffect(() => {
     let cancelled = false;
@@ -58,15 +62,16 @@ export default function App() {
         setProfile(row);
         setProfileState(row ? 'ready' : 'missing');
       })
-      .catch(() => {
+      .catch((err: unknown) => {
         if (cancelled) return;
         setProfile(null);
-        setProfileState('offline');
+        const message = err instanceof Error ? err.message : '';
+        setProfileState(message.includes('401') ? 'signin' : 'offline');
       });
     return () => {
       cancelled = true;
     };
-  }, [selectedCountry]);
+  }, [selectedCountry, token]);
 
   useEffect(() => {
     let cancelled = false;
@@ -80,7 +85,7 @@ export default function App() {
     return () => {
       cancelled = true;
     };
-  }, [events.length]);
+  }, [events.length, token]);
 
   async function askAnalysis() {
     if (!selectedEvent) return;
@@ -99,8 +104,9 @@ export default function App() {
         }
       }
       setAnalysisState('pending');
-    } catch {
-      setAnalysisState('offline');
+    } catch (err: unknown) {
+      const message = err instanceof Error ? err.message : '';
+      setAnalysisState(message.includes('401') ? 'signin' : 'offline');
     }
   }
 
@@ -177,6 +183,22 @@ export default function App() {
             <Radio className="w-4 h-4 text-cyan-500" />
             LIVE FEED
           </div>
+          <div className="h-4 w-px bg-white/10"></div>
+          {token ? (
+            <button type="button" className="text-xs text-slate-300 hover:text-white" onClick={() => { logout(); setToken(''); }}>
+              SIGN OUT
+            </button>
+          ) : (
+            <form className="flex items-center gap-1" onSubmit={(event) => {
+              event.preventDefault();
+              login(email, password).then((next) => { setToken(next); setAuthError(''); }).catch(() => setAuthError('rejected'));
+            }}>
+              <input value={email} onChange={(event) => setEmail(event.target.value)} placeholder="email" className="w-28 bg-zinc-900/70 border border-white/10 rounded px-2 py-1 text-xs" />
+              <input value={password} onChange={(event) => setPassword(event.target.value)} type="password" placeholder="password" className="w-24 bg-zinc-900/70 border border-white/10 rounded px-2 py-1 text-xs" />
+              <button type="submit" className="text-xs text-cyan-300">SIGN IN</button>
+              {authError && <span className="text-[10px] text-red-400">NO</span>}
+            </form>
+          )}
         </div>
       </header>
 
@@ -261,6 +283,7 @@ export default function App() {
                   <h4 className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Open country profile</h4>
                   {profileState === 'loading' && <p className="text-sm text-slate-400">Loading country-service...</p>}
                   {profileState === 'offline' && <p className="text-sm text-slate-300">country-service is offline. Counts below are from the threat page only.</p>}
+                  {profileState === 'signin' && <p className="text-sm text-slate-300">Sign in. country-service and analytics now require the auth-service session.</p>}
                   {profileState === 'missing' && <p className="text-sm text-slate-300">No mledoze/countries row matches this name yet.</p>}
                   {profile && (
                     <p className="text-sm text-slate-300 leading-relaxed">
@@ -296,6 +319,7 @@ export default function App() {
                   {analysisState === 'queued' && <p className="text-sm text-slate-400">Submitted to the existing Celery analysis route.</p>}
                   {analysisState === 'pending' && <p className="text-sm text-slate-300">Task accepted. The result is not in Redis yet.</p>}
                   {analysisState === 'offline' && <p className="text-sm text-slate-300">ai-service did not accept the task. Celery and the open Hugging Face models have to be running.</p>}
+                  {analysisState === 'signin' && <p className="text-sm text-slate-300">Sign in before asking ai-service. The route checks the same JWT and Redis session as auth-service.</p>}
                   {analysis && (
                     <p className="text-sm text-slate-300 leading-relaxed">
                       {analysis.sentiment_label} · {analysis.summary}

@@ -15,7 +15,7 @@ type NewsHandler struct {
 	NewsUseCase domain.NewsUseCase
 }
 
-func NewNewsHandler(r *gin.Engine, us domain.NewsUseCase) {
+func NewNewsHandler(r *gin.Engine, us domain.NewsUseCase, auth gin.HandlerFunc) {
 	handler := &NewsHandler{
 		NewsUseCase: us,
 	}
@@ -24,7 +24,11 @@ func NewNewsHandler(r *gin.Engine, us domain.NewsUseCase) {
 	{
 		api.GET("", handler.FetchNews)
 		api.GET("/:id", handler.GetByID)
-		api.POST("", handler.Create)
+		if auth != nil {
+			api.POST("", auth, handler.Create)
+		} else {
+			api.POST("", handler.Create)
+		}
 	}
 }
 

@@ -50,7 +50,7 @@ func TestCountryHandler_Routes(t *testing.T) {
 	})
 
 	mockUC := &mockCountryUseCase{}
-	http_handler.NewCountryHandler(router, mockUC)
+	http_handler.NewCountryHandler(router, mockUC, nil)
 
 	// Test GET /health
 	wHealth := httptest.NewRecorder()

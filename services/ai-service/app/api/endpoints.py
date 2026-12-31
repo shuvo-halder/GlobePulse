@@ -1,14 +1,15 @@
-from fastapi import APIRouter, HTTPException, BackgroundTasks
+from fastapi import APIRouter, Depends, HTTPException
 from app.models.schemas import AnalysisRequest, AnalysisResult
 from app.worker.tasks import analyze_news_task
 from app.core.redis import get_cache
+from app.core.auth import require_session
 import logging
 
 router = APIRouter()
 logger = logging.getLogger(__name__)
 
 @router.post("/analyze", response_model=dict)
-async def analyze_news_async(request: AnalysisRequest):
+async def analyze_news_async(request: AnalysisRequest, _user: dict = Depends(require_session)):
     """
     Submits a news article for async AI analysis.
     """
@@ -20,7 +21,7 @@ async def analyze_news_async(request: AnalysisRequest):
         raise HTTPException(status_code=500, detail="Failed to submit analysis task")
 
 @router.get("/result/{news_id}", response_model=AnalysisResult)
-async def get_analysis_result(news_id: str):
+async def get_analysis_result(news_id: str, _user: dict = Depends(require_session)):
     """
     Retrieves the analysis result for a given news ID.
     """

@@ -14,6 +14,7 @@ class Settings(BaseSettings):
     REDIS_ADDR: str = "redis"
     REDIS_PORT: str = "6379"
     REDIS_PASS: str = ""
+    JWT_SECRET: str = ""
     
     RABBITMQ_URL: str = "amqp://guest:guest@rabbitmq:5672/"
     

@@ -35,11 +35,11 @@ A detailed breakdown of the codebase can be found in [Project Structure](docs/PR
 
 ## Main Modules
 - **Frontend Dashboard:** 3D globe and feed backed by `GET /api/v1/threats`. Rows without coordinates are skipped. If news-service is down the feed shows offline instead of mock events.
-- **News Service:** USGS M4.5+ day feed, GDELT, NASA EONET, and GDACS ingest into `threat_events`. ReliefWeb v1 is decommissioned and v2 needs an approved appname, so that connector stays off unless `RELIEFWEB_API_URL` is set. GDELT's public document API has no coordinates, and the geo API now returns 404, so those rows stay off the globe. `/api/v1/news` still reads `news_articles`.
-- **Auth Service:** Registration, login, JWT/Redis sessions. Password change still requires the current password. Forgotten-password recovery stores a one-time code in Redis and sends it only when `SMTP_HOST` is set. `GET /api/v1/auth/admin/users` requires the admin role.
-- **Country Service:** Seeds countries from the open [mledoze/countries](https://github.com/mledoze/countries) dataset when the table is empty, then fills population from the World Bank `SP.POP.TOTL` indicator when that feed is reachable.
-- **Analytics Service:** Existing metrics routes. A rollup copies the last 14 days of `threat_events` into `country_metrics` and updates `countries.risk_score`.
-- **AI Service:** The globe can submit the selected event to the existing `POST /api/v1/analysis/analyze` route and read `GET /api/v1/analysis/result/:id`. Celery and the open Hugging Face models still have to be running.
+- **News Service:** USGS M4.5+ day feed, GDELT documents, NASA EONET, and GDACS ingest into `threat_events`. GDELT GKG adds city coordinates from the published export and skips country-level centroids. ReliefWeb v1 is decommissioned and v2 needs an approved appname, so that connector stays off unless `RELIEFWEB_API_URL` is set. `GET /api/v1/threats` is public. `POST /api/v1/news` requires a signed-in session. `/api/v1/news` still reads `news_articles`.
+- **Auth Service:** Registration, login, JWT/Redis sessions. Password change requires the current password. Forgotten-password recovery stores a one-time code in Redis and sends it through SMTP. Compose delivers that mail to Mailpit on [127.0.0.1:8025](http://127.0.0.1:8025) unless `SMTP_HOST` is set. `GET /api/v1/auth/admin/users` requires the admin role.
+- **Country Service:** Seeds countries from the open [mledoze/countries](https://github.com/mledoze/countries) dataset when the table is empty, then fills population from the World Bank `SP.POP.TOTL` indicator when that feed is reachable. Its routes require the auth-service bearer token.
+- **Analytics Service:** Existing metrics routes, now behind the auth-service session. A rollup copies the last 14 days of `threat_events` into `country_metrics` and updates `countries.risk_score`.
+- **AI Service:** The globe can submit the selected event to the existing `POST /api/v1/analysis/analyze` route and read `GET /api/v1/analysis/result/:id` after sign-in. Both routes check the auth JWT and Redis session. Celery and the open Hugging Face models still have to be running.
 
 ## Requirements
 To run this project locally, you need:
