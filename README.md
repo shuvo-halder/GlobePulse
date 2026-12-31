@@ -45,7 +45,7 @@ A detailed breakdown of the codebase can be found in [Project Structure](docs/PR
 To run this project locally, you need:
 - Docker and Docker Compose (v2)
 - Node.js (v20+)
-- Go (1.21+) (for local backend development)
+- Go (1.25+) (for local backend development)
 
 ## Installation & Development
 1. **Clone the repository:**
