@@ -2,8 +2,10 @@ package redis
 
 import (
 	"context"
+	"crypto/subtle"
 	"encoding/json"
 	"fmt"
+	"strings"
 	"time"
 
 	"github.com/global-news/auth-service/internal/domain"
@@ -87,4 +89,29 @@ func (r *sessionRepository) DeleteUserSessions(ctx context.Context, userID strin
 	_, err = pipe.Exec(ctx)
 
 	return err
+}
+
+func recoveryKey(email string) string {
+	return "recovery:" + strings.ToLower(strings.TrimSpace(email))
+}
+
+func (r *sessionRepository) SaveRecoveryCode(ctx context.Context, email, codeHash string, ttl time.Duration) error {
+	return r.client.Set(ctx, recoveryKey(email), codeHash, ttl).Err()
+}
+
+func (r *sessionRepository) TakeRecoveryCode(ctx context.Context, email, codeHash string) (bool, error) {
+	stored, err := r.client.Get(ctx, recoveryKey(email)).Result()
+	if err == redis.Nil {
+		return false, nil
+	}
+	if err != nil {
+		return false, err
+	}
+	if subtle.ConstantTimeCompare([]byte(stored), []byte(codeHash)) != 1 {
+		return false, nil
+	}
+	if err := r.client.Del(ctx, recoveryKey(email)).Err(); err != nil {
+		return false, err
+	}
+	return true, nil
 }

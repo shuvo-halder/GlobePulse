@@ -4,7 +4,7 @@ import { Activity, ShieldAlert, Globe2, Radio, Search } from 'lucide-react';
 import { formatDistanceToNow } from 'date-fns';
 import { AreaChart, Area, ResponsiveContainer } from 'recharts';
 import type { NewsEvent } from './lib/data';
-import { loadCountry, loadGlobalMetrics, type CountryMetric, type CountryProfile } from './lib/desk';
+import { loadAnalysis, loadCountry, loadGlobalMetrics, requestAnalysis, type AnalysisResult, type CountryMetric, type CountryProfile } from './lib/desk';
 import { loadThreats, type FeedState } from './lib/threats';
 
 export default function App() {
@@ -16,6 +16,9 @@ export default function App() {
   const [profile, setProfile] = useState<CountryProfile | null>(null);
   const [profileState, setProfileState] = useState<'idle' | 'loading' | 'ready' | 'missing' | 'offline'>('idle');
   const [metrics, setMetrics] = useState<CountryMetric[]>([]);
+  const [selectedEvent, setSelectedEvent] = useState<NewsEvent | null>(null);
+  const [analysis, setAnalysis] = useState<AnalysisResult | null>(null);
+  const [analysisState, setAnalysisState] = useState<'idle' | 'queued' | 'pending' | 'ready' | 'offline'>('idle');
 
   useEffect(() => {
     let cancelled = false;
@@ -78,6 +81,28 @@ export default function App() {
       cancelled = true;
     };
   }, [events.length]);
+
+  async function askAnalysis() {
+    if (!selectedEvent) return;
+    const event = selectedEvent;
+    setAnalysisState('queued');
+    setAnalysis(null);
+    try {
+      await requestAnalysis(event);
+      for (let attempt = 0; attempt < 3; attempt += 1) {
+        await new Promise((resolve) => window.setTimeout(resolve, 1500));
+        const result = await loadAnalysis(event.id);
+        if (result) {
+          setAnalysis(result);
+          setAnalysisState('ready');
+          return;
+        }
+      }
+      setAnalysisState('pending');
+    } catch {
+      setAnalysisState('offline');
+    }
+  }
 
   const countryEvents = useMemo(() => {
     if (!selectedCountry) return [];
@@ -186,7 +211,12 @@ export default function App() {
                 <button
                   key={event.id}
                   type="button"
-                  onClick={() => setSelectedCountry(event.country)}
+                  onClick={() => {
+                    setSelectedCountry(event.country);
+                    setSelectedEvent(event);
+                    setAnalysis(null);
+                    setAnalysisState('idle');
+                  }}
                   className="w-full text-left p-3 rounded-lg bg-white/5 border border-white/5 hover:bg-white/10 hover:border-white/10 transition-colors cursor-pointer group"
                 >
                   <div className="flex justify-between items-start mb-2">
@@ -234,7 +264,8 @@ export default function App() {
                   {profileState === 'missing' && <p className="text-sm text-slate-300">No mledoze/countries row matches this name yet.</p>}
                   {profile && (
                     <p className="text-sm text-slate-300 leading-relaxed">
-                      Population is not published in this open snapshot. Risk {profile.risk_score.toFixed(0)} is the last 7 days of stored threat events. Center {profile.lat.toFixed(1)}, {profile.lng.toFixed(1)}.
+                      {profile.population > 0 ? `Population ${profile.population.toLocaleString()}. ` : 'Population not loaded yet. '}
+                      Risk {profile.risk_score.toFixed(0)} is the last 7 days of stored threat events. Center {profile.lat.toFixed(1)}, {profile.lng.toFixed(1)}.
                     </p>
                   )}
                 </div>
@@ -251,6 +282,26 @@ export default function App() {
                       ))}
                     </ul>
                   )}
+
+                <div className="space-y-2">
+                  <h4 className="text-xs font-semibold text-slate-500 uppercase tracking-wider">ai-service</h4>
+                  <button
+                    type="button"
+                    disabled={!selectedEvent || analysisState === 'queued'}
+                    onClick={() => { void askAnalysis(); }}
+                    className="w-full py-2 bg-white/5 hover:bg-white/10 border border-white/10 rounded text-xs font-medium transition-colors disabled:opacity-40"
+                  >
+                    {selectedEvent ? 'Analyze selected event' : 'Select a feed row first'}
+                  </button>
+                  {analysisState === 'queued' && <p className="text-sm text-slate-400">Submitted to the existing Celery analysis route.</p>}
+                  {analysisState === 'pending' && <p className="text-sm text-slate-300">Task accepted. The result is not in Redis yet.</p>}
+                  {analysisState === 'offline' && <p className="text-sm text-slate-300">ai-service did not accept the task. Celery and the open Hugging Face models have to be running.</p>}
+                  {analysis && (
+                    <p className="text-sm text-slate-300 leading-relaxed">
+                      {analysis.sentiment_label} · {analysis.summary}
+                    </p>
+                  )}
+                </div>
 
                 <div className="grid grid-cols-2 gap-2">
                   <div className="bg-white/5 border border-white/5 p-3 rounded-lg">
@@ -282,7 +333,7 @@ export default function App() {
                   </div>
                 </div>
 
-                <button className="w-full py-2 bg-white/5 hover:bg-white/10 border border-white/10 rounded text-xs font-medium transition-colors" onClick={() => setSelectedCountry(null)}>
+                <button className="w-full py-2 bg-white/5 hover:bg-white/10 border border-white/10 rounded text-xs font-medium transition-colors" onClick={() => { setSelectedCountry(null); setSelectedEvent(null); setAnalysis(null); setAnalysisState('idle'); }}>
                   Clear Selection
                 </button>
               </div>

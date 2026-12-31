@@ -37,10 +37,27 @@ func Ensure(ctx context.Context, db *sqlx.DB) (int, string, error) {
 	if err := db.GetContext(ctx, &existing, `SELECT COUNT(*) FROM countries`); err != nil {
 		return 0, "", err
 	}
-	if existing > 0 {
-		return 0, "already seeded", nil
+	if existing == 0 {
+		inserted, source, err := insertCountries(ctx, db)
+		if err != nil {
+			return 0, source, err
+		}
+		existing = inserted
+		popSource := source
+		if n, popErr := applyPopulation(ctx, db); popErr != nil {
+			return inserted, popSource + "; world bank population unavailable", nil
+		} else {
+			return inserted, fmt.Sprintf("%s; world bank population rows %d", popSource, n), nil
+		}
 	}
+	if n, popErr := applyPopulation(ctx, db); popErr != nil {
+		return 0, "already seeded; world bank population unavailable", nil
+	} else {
+		return 0, fmt.Sprintf("already seeded; world bank population rows %d", n), nil
+	}
+}
 
+func insertCountries(ctx context.Context, db *sqlx.DB) (int, string, error) {
 	body, source, err := loadDataset(ctx)
 	if err != nil {
 		return 0, "", err

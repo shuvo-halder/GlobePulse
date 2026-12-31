@@ -55,3 +55,15 @@ func (r *userRepository) Update(ctx context.Context, user *types.User) error {
 	_, err := r.db.NamedExecContext(ctx, query, user)
 	return err
 }
+
+func (r *userRepository) List(ctx context.Context, limit, offset int) ([]types.User, error) {
+	var users []types.User
+	query := `
+		SELECT id, email, first_name, last_name, role, is_verified, created_at, updated_at
+		FROM users
+		ORDER BY created_at DESC
+		LIMIT $1 OFFSET $2
+	`
+	err := r.db.SelectContext(ctx, &users, query, limit, offset)
+	return users, err
+}

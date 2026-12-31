@@ -17,3 +17,13 @@ type ResetPasswordRequest struct {
 	CurrentPassword string `json:"current_password" binding:"required"`
 	NewPassword     string `json:"new_password" binding:"required,min=8"`
 }
+
+type ForgotPasswordRequest struct {
+	Email string `json:"email" binding:"required,email"`
+}
+
+type RecoverPasswordRequest struct {
+	Email       string `json:"email" binding:"required,email"`
+	ResetCode   string `json:"reset_code" binding:"required,min=16"`
+	NewPassword string `json:"new_password" binding:"required,min=8"`
+}
