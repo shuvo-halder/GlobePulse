@@ -126,6 +126,7 @@ func main() {
 	cacheRepo := redis_repo.NewCacheRepository(cfg.RedisAddr, cfg.RedisPass)
 	newsService := service.NewNewsService(newsRepo, cacheRepo, cfg.CacheTTLMinutes)
 	http_handler.NewNewsHandler(router, newsService)
+	http_handler.NewThreatHandler(router, repo)
 
 	server := &http.Server{
 		Addr:    ":" + cfg.Port,

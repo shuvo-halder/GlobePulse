@@ -26,6 +26,6 @@ type AuthUseCase interface {
 	Login(ctx context.Context, email, password string) (string, string, error)
 	Logout(ctx context.Context, sessionID string) error
 	VerifyEmail(ctx context.Context, token string) error
-	ResetPassword(ctx context.Context, email, newPassword string) error
+	ResetPassword(ctx context.Context, email, currentPassword, newPassword string) error
 	GetProfile(ctx context.Context, userID string) (*types.User, error)
 }

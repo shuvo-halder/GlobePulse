@@ -12,11 +12,16 @@ export default defineConfig(() => {
       },
     },
     server: {
-      // HMR is disabled in AI Studio via DISABLE_HMR env var.
-      // Do not modifyâfile watching is disabled to prevent flickering during agent edits.
       hmr: process.env.DISABLE_HMR !== 'true',
-      // Disable file watching when DISABLE_HMR is true to save CPU during agent edits.
       watch: process.env.DISABLE_HMR === 'true' ? null : {},
+      proxy: {
+        '/api/v1/threats': 'http://127.0.0.1:8080',
+        '/api/v1/news': 'http://127.0.0.1:8080',
+        '/api/v1/auth': 'http://127.0.0.1:8081',
+        '/api/v1/countries': 'http://127.0.0.1:8082',
+        '/api/v1/analytics': 'http://127.0.0.1:8084',
+        '/api/v1/analysis': 'http://127.0.0.1:8083',
+      },
     },
   };
 });

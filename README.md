@@ -1,12 +1,22 @@
 # GlobePulse AI
 
 ## Overview
-GlobePulse AI is a global threat intelligence platform. Currently, the repository contains a highly polished 3D interactive dashboard (Frontend) and a structural microservices backbone (Backend). The application visualizes simulated geopolitical events on a 3D globe and provides a fully functional authentication service.
+GlobePulse AI is a global threat intelligence platform. The React dashboard and the existing microservices stay in place: the globe reads geolocated rows from `news-service`, which already ingests USGS, GDELT, and ReliefWeb into Postgres. Auth, country, analytics, and the Python AI service keep their own processes and routes.
 
 ## Architecture
 The project utilizes a hybrid microservices architecture orchestrated via Docker Compose.
-- **Frontend:** React SPA (Vite)
-- **Backend:** Independent Go services, Python AI service, PostgreSQL, Redis, RabbitMQ.
+- **Frontend:** React SPA (Vite), served by Nginx in compose
+- **Backend:** Independent Go services, Python AI service, PostgreSQL, Redis, RabbitMQ
+
+Nginx (and the Vite dev server) proxy the SPA to the service that already owns each prefix:
+
+| Prefix | Service |
+|---|---|
+| `/api/v1/threats`, `/api/v1/news` | news-service `:8080` |
+| `/api/v1/auth` | auth-service `:8081` |
+| `/api/v1/countries` | country-service `:8082` |
+| `/api/v1/analysis` | ai-service `:8083` |
+| `/api/v1/analytics` | analytics-service `:8084` |
 
 For an in-depth architectural breakdown, please read the [Master Architecture Document](docs/ARCHITECTURE.md).
 
@@ -14,7 +24,7 @@ For an in-depth architectural breakdown, please read the [Master Architecture Do
 | Domain | Technology |
 |---|---|
 | **Frontend** | React 19, TypeScript, Vite, Tailwind CSS v4, react-globe.gl, Recharts, Lucide |
-| **Backend (Auth)** | Go 1.21, Gin, sqlx, bcrypt, JWT |
+| **Backend (Auth, News, Country, Analytics)** | Go 1.21, Gin |
 | **Backend (AI)** | Python 3.11, FastAPI, Celery |
 | **Database** | PostgreSQL 15 |
 | **Caching/Session** | Redis 7 |
@@ -24,10 +34,11 @@ For an in-depth architectural breakdown, please read the [Master Architecture Do
 A detailed breakdown of the codebase can be found in [Project Structure](docs/PROJECT_STRUCTURE.md).
 
 ## Main Modules
-- **Frontend Dashboard:** 3D visualization and real-time alerts UI (Mocked Data).
-- **Auth Service:** Complete user registration, login, and JWT/Redis session management.
-- **AI Service:** Scaffolded Celery worker and FastAPI application (AI logic pending).
-- **News, Country, Analytics Services:** Currently stubbed (`/health` only).
+- **Frontend Dashboard:** 3D globe and feed backed by `GET /api/v1/threats`. Rows without coordinates are skipped. If news-service is down the feed shows offline instead of mock events.
+- **News Service:** USGS / GDELT / ReliefWeb ingestion into `threat_events`, plus the existing `/api/v1/news` article routes.
+- **Auth Service:** Registration, login, JWT/Redis sessions. Password change requires the current password.
+- **Country and Analytics Services:** Existing country and metrics routes. They are not folded into news-service.
+- **AI Service:** Existing FastAPI analysis routes under `/api/v1/analysis`. The globe does not invent a second AI producer.
 
 ## Requirements
 To run this project locally, you need:
@@ -45,8 +56,9 @@ To run this project locally, you need:
    ```bash
    npm install
    ```
-3. **Start the frontend development server:**
+3. **Start the stack, then the Vite dev server.** Vite proxies `/api/v1/*` to the compose ports on `127.0.0.1`.
    ```bash
+   docker compose up -d
    npm run dev
    ```
 
@@ -54,8 +66,17 @@ To run this project locally, you need:
 Copy `.env.example` to `.env` if needed by the frontend. The backend environment variables are injected automatically via `docker-compose.yml`. No secrets should be committed to version control. Read more in [Configuration](docs/CONFIGURATION.md).
 
 ## Database Setup
-The PostgreSQL database is spun up automatically via Docker Compose. Schema migrations for the `auth-service` are located in `services/auth-service/migrations/`.
-*Note: Currently, you must apply the `.sql` schema manually to the Postgres container as there is no automated init script.*
+The PostgreSQL service mounts the existing `*.up.sql` files into `docker-entrypoint-initdb.d`. Postgres runs those scripts only when the data volume is empty.
+
+If `globepulse_pgdata` already exists, recreate that volume before expecting `threat_events` (and the auth, country, and analytics tables) to appear:
+
+```bash
+docker compose down
+docker volume rm globepulse_pgdata
+docker compose up -d
+```
+
+`news_articles` is separate from `threat_events` and is not created by these init scripts. The globe uses `threat_events`.
 
 ## Build
 To build the frontend statically:
@@ -68,24 +89,24 @@ The entire stack can be launched using Docker Compose. A helper script is provid
 ```bash
 ./recreate.sh
 ```
-This will build all service images, start PostgreSQL, Redis, RabbitMQ, all Go/Python microservices, and serve the frontend via Nginx on port `3000`.
+This builds the service images, starts PostgreSQL, Redis, RabbitMQ, the Go and Python services, and serves the frontend via Nginx. The frontend container waits until auth, news, country, and analytics are healthy. Host port is `127.0.0.1:3100`.
 
 For architectural details, please see [Deployment Architecture](docs/DEPLOYMENT.md).
 
 ## API
-Detailed API endpoints (specifically for the `auth-service`) are documented in [API.md](docs/API.md).
+Endpoint notes are in [API.md](docs/API.md). New public read for the globe: `GET /api/v1/threats`.
 
 ## Authentication
-Authentication uses bcrypt-hashed passwords and stateless JWTs paired with stateful Redis sessions. Read the deep dive in [Authentication & Authorization](docs/AUTHENTICATION_AUTHORIZATION.md).
+Authentication uses bcrypt-hashed passwords and stateless JWTs paired with stateful Redis sessions. `POST /api/v1/auth/reset-password` now requires `current_password` and returns 401 without revealing whether the email exists. Read the deep dive in [Authentication & Authorization](docs/AUTHENTICATION_AUTHORIZATION.md).
 
 ## Documentation
 All reverse-engineered architecture documentation is available in the `docs/` directory:
 - [Documentation Index](docs/README.md)
 
 ## Testing
-There are currently no tests implemented in the repository. Please review [Testing Architecture](docs/TESTING.md) for recommendations.
+`news-service` includes a handler test for `GET /api/v1/threats`. Go is required to run `go test ./...` inside `services/news-service`. This environment note does not claim those tests were executed here if the toolchain is absent.
 
 ## Troubleshooting
-- **Frontend not loading data:** The frontend is currently hardcoded to use mock data in `App.tsx` and does not connect to the backend services.
-- **Service failing to connect to DB:** Ensure the PostgreSQL container is fully healthy before the Go services start.
-- **Celery Worker Idle:** The Python `ai-worker` runs successfully but does not currently consume any tasks as no producer is implemented.
+- **Frontend feed says offline:** news-service or its proxy is down, or Postgres has no `threat_events` table because the volume predates the init mounts.
+- **Empty globe with a healthy service:** ingestion has not stored coordinates yet, or the search filter excluded every row.
+- **Celery worker idle:** `ai-service` still owns analysis. This change does not add a new task producer.

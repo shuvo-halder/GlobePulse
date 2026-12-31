@@ -1,13 +1,14 @@
 import React, { useEffect, useRef, useState, useMemo } from 'react';
 import Globe, { GlobeMethods } from 'react-globe.gl';
 import * as THREE from 'three';
-import { mockEvents, mockArcs } from '../lib/data';
+import type { NewsEvent } from '../lib/data';
 
 interface GlobeViewProps {
+  events: NewsEvent[];
   onSelectCountry?: (country: string) => void;
 }
 
-export default function GlobeView({ onSelectCountry }: GlobeViewProps) {
+export default function GlobeView({ events, onSelectCountry }: GlobeViewProps) {
   const globeEl = useRef<GlobeMethods | undefined>(undefined);
   const [countries, setCountries] = useState({ features: [] });
   const [hoverD, setHoverD] = useState<any>();
@@ -88,14 +89,14 @@ export default function GlobeView({ onSelectCountry }: GlobeViewProps) {
         }}
         
         // Rings for events
-        ringsData={mockEvents}
+        ringsData={events}
         ringColor={(d: any) => colorScale(d.sentiment)}
         ringMaxRadius="score"
         ringPropagationSpeed={2}
         ringRepeatPeriod={1000}
         
         // Labels for events
-        labelsData={mockEvents}
+        labelsData={events}
         labelLat={(d: any) => d.lat}
         labelLng={(d: any) => d.lng}
         labelText={(d: any) => d.title}
@@ -105,14 +106,6 @@ export default function GlobeView({ onSelectCountry }: GlobeViewProps) {
         labelResolution={2}
         labelAltitude={0.05}
         
-        // Arcs
-        arcsData={mockArcs}
-        arcColor="color"
-        arcDashLength={0.4}
-        arcDashGap={0.2}
-        arcDashAnimateTime={1500}
-        arcAltitude={0.2}
-        arcStroke={0.5}
       />
     </div>
   );
